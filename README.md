@@ -18,6 +18,10 @@ Run `npm run verify:evidence` with Node.js 22.18+ from the repository root. It c
 
 The public upstream project, private validation project and RepoMedic main branch each have their own analysis history. The local AxisPark patches remain proposals. A maintainer runs the candidate scan separately and decides whether to publish a change. RepoMedic never commits, merges or pushes.
 
+### Check the candidate's quality gate
+
+After your CI scanner analyzes a committed candidate in its SonarQube project, set `SONAR_URL`, `SONAR_PROJECT` and, for private projects, `SONAR_TOKEN`. Run `npm start -- gate <full-commit-sha>`. The command returns JSON and exits successfully only when the project's latest analysis identifies that exact commit and its gate is `OK`. A failed, missing or mismatched analysis exits nonzero. It is a read-only check that does not start a scan, apply a patch or approve a merge.
+
 ## How the crew works
 
 1. The [Sonar client](src/sonar.ts) looks up eligible findings. Apply mode checks that the latest analysis matches the clean checkout before review and again before dispatch.

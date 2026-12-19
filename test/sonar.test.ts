@@ -3,13 +3,43 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, symlink, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { scanSonar } from '../src/sonar.js';
+import { checkCandidateGate, scanSonar } from '../src/sonar.js';
 
 const options = (root: string) => ({ url: 'https://sonar.example', token: 'secret', project: 'proj', root });
 const issue = (component: string, key = component) => ({ key, rule: 'rule', message: 'message', component, line: 3 });
 const response = (issues: unknown[], total = issues.length, page = 1) => new Response(JSON.stringify({
   issues, paging: { pageIndex: page, pageSize: 100, total },
 }), { status: 200 });
+
+test('candidate gate passes only on an exact analyzed commit with an OK gate', async () => {
+  const original = globalThis.fetch;
+  const revision = 'a'.repeat(40);
+  let analyzedRevision = revision;
+  let status = 'OK';
+  let gateCalls = 0;
+  try {
+    globalThis.fetch = async input => {
+      const url = new URL(String(input));
+      if (url.pathname === '/api/project_analyses/search') {
+        assert.equal(url.searchParams.get('project'), 'proj');
+        return Response.json({ analyses: [{ key: 'candidate-analysis', revision: analyzedRevision }] });
+      }
+      assert.equal(url.pathname, '/api/qualitygates/project_status');
+      assert.equal(url.searchParams.get('analysisId'), 'candidate-analysis');
+      gateCalls++;
+      return Response.json({ projectStatus: { status } });
+    };
+    assert.equal((await checkCandidateGate(options(''), revision)).decision, 'passed');
+    status = 'ERROR';
+    assert.equal((await checkCandidateGate(options(''), revision)).decision, 'blocked');
+    status = 'NONE';
+    assert.equal((await checkCandidateGate(options(''), revision)).decision, 'unavailable');
+    analyzedRevision = 'b'.repeat(40);
+    assert.equal((await checkCandidateGate(options(''), revision)).decision, 'revision_mismatch');
+    await assert.rejects(checkCandidateGate(options(''), 'abc'), /full Git commit SHA/);
+    assert.equal(gateCalls, 3);
+  } finally { globalThis.fetch = original; }
+});
 
 test('filters unsafe and non-source paths and maps valid issues', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'sonar-test-'));

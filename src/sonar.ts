@@ -84,6 +84,18 @@ export async function qualityGate(options: SonarConnection & { analysisId?: stri
   return typeof status === 'string' && ['OK', 'WARN', 'ERROR', 'NONE'].includes(status) ? status : undefined;
 }
 
+/** Read a decision for a specific committed candidate, never the project's generic gate. */
+export async function checkCandidateGate(options: SonarConnection, revision: string) {
+  if (!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i.test(revision)) throw new Error('Provide the full Git commit SHA');
+  const expected = revision.toLowerCase();
+  const analysis = await latestAnalysis(options);
+  if (!analysis) return { revision: expected, decision: 'unavailable' };
+  if (analysis.revision.toLowerCase() !== expected) return { revision: expected, analyzedRevision: analysis.revision, decision: 'revision_mismatch' };
+  const gate = await qualityGate({ ...options, analysisId: analysis.id });
+  return { revision: expected, analysisId: analysis.id, gate: gate ?? null,
+    decision: gate === 'OK' ? 'passed' : gate === 'ERROR' || gate === 'WARN' ? 'blocked' : 'unavailable' };
+}
+
 export async function scanSonar(options: SonarConnection & { root: string; sourcePrefix?: string }): Promise<Finding[]> {
   const root = path.resolve(options.root);
   const prefixParts = options.sourcePrefix?.split('/') ?? [];
