@@ -10,6 +10,7 @@ const sonar = new URL('sonar-validation/', firstDrill);
 const load = (base, name) => readFileSync(new URL(name, base), 'utf8');
 const json = (base, name) => JSON.parse(load(base, name));
 const events = (base, name) => load(base, name).trim().split(/\r?\n/).map(line => JSON.parse(line));
+const compareStrings = (a, b) => a.localeCompare(b);
 
 function verifyShift() {
   const status = json(shift, 'status.json');
@@ -112,8 +113,8 @@ function verifyScans() {
     assert.ok(scan.qualityGate.conditions.every(condition => condition.status === 'OK'));
   }
   assert.equal(final.openProjectIssueCount, 0);
-  assert.deepEqual(tracked.issues.map(issue => issue.key).sort(), [...tracked.originalIssueKeys].sort());
-  assert.deepEqual(tracked.issues.map(issue => issue.rule).sort(), ['typescript:S3516', 'typescript:S7059']);
+  assert.deepEqual(tracked.issues.map(issue => issue.key).sort(compareStrings), [...tracked.originalIssueKeys].sort(compareStrings));
+  assert.deepEqual(tracked.issues.map(issue => issue.rule).sort(compareStrings), ['typescript:S3516', 'typescript:S7059']);
   assert.ok(tracked.issues.every(issue => issue.issueStatus === 'FIXED'));
   console.log('Validation verified | two passing gates | S3516 and S7059 fixed | 99 tests passed');
 }
