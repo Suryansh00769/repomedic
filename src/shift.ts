@@ -26,15 +26,21 @@ function report(state: State, config: Config): string {
   const base = new URL(config.sonarUrl);
   const project = new URL('/dashboard', base); project.searchParams.set('id', config.sonarProject);
   const safeLink = (url: URL) => !config.sonarToken || !decodeURIComponent(url.toString()).includes(config.sonarToken);
-  const lines = ['# RepoMedic morning handover', '', 'Advisory only; no repair, test, commit, or remote write was performed.', `Sessions: ${state.sessions.length}. Restarts and gaps are not evidence of uninterrupted operation.`, `Started: ${state.started}; scheduled end: ${state.deadline}; ${state.finished ? `ended: ${state.finished}` : 'in progress'}.`, '', safeLink(project) ? `[Sonar project](<${project.toString().replace(/>/g, '%3E')}>)` : 'Project link withheld.', '', '## Passes'];
-  for (const p of state.passes) lines.push(`- ${p.start} – ${p.end ?? 'interrupted'}; commit: ${p.head ?? 'unavailable'}; gate: ${p.gate ?? 'unavailable'}; findings: ${p.total ?? 'unknown'}; new: ${p.added?.length ?? 'unknown'}, resolved: ${p.resolved?.length ?? 'unknown'}, unchanged: ${p.unchanged?.length ?? 'unknown'}${p.error ? `; ${p.error}` : ''}`);
-  lines.push('', '## Actions', '', 'Review the current Sonar issues and the private checkpoint’s advisory triage before taking action. No automatic changes were made.');
+  const latest = state.passes.at(-1);
+  const gate = (p?: Pass) => p && !p.error && p.end && ['OK', 'WARN', 'ERROR', 'NONE'].includes(p.gate ?? '') ? p.gate! : 'unavailable';
+  const count = (status: Item['status']) => state.current.filter(key => state.items[key].status === status).length;
+  const failed = state.passes.filter(p => p.end && p.error).length;
+  const interrupted = state.passes.filter(p => !p.end).length;
+  const lines = ['# RepoMedic morning handover', '', '## Actions', '', 'Review the current Sonar issues and the private checkpoint’s advisory triage before taking action. No automatic changes were made.', `Current triage: ${state.current.length} issues; pending ${count('pending')}, running ${count('running')}, done ${count('done')}, failed ${count('failed')}, interrupted ${count('interrupted')}.`, `Scans: ${failed} failed; ${interrupted} interrupted or in progress. Latest scan gate: ${gate(latest)}.`, ''];
   for (const key of state.current) {
     const item = state.items[key];
     const issue = new URL('/project/issues', base); issue.searchParams.set('id', config.sonarProject); issue.searchParams.set('open', key);
     // Do not publish issue messages, paths, model output, tokens, or raw errors.
     lines.push(`- ${safeLink(issue) ? `[Sonar issue](<${issue.toString().replace(/>/g, '%3E')}>)` : 'Issue link withheld'} — triage ${escape(item.status)}.`);
   }
+  lines.push('', safeLink(project) ? `[Sonar project](<${project.toString().replace(/>/g, '%3E')}>)` : 'Project link withheld.', '', 'Advisory only; no repair, test, commit, or remote write was performed.', `Sessions: ${state.sessions.length}. Restarts and gaps are not evidence of uninterrupted operation.`, `Started: ${state.started}; scheduled end: ${state.deadline}; ${state.finished ? `ended: ${state.finished}` : 'in progress'}.`, '', '<details>', '<summary>Scan history</summary>', '', '## Passes');
+  for (const p of state.passes) lines.push(`- ${p.start} – ${p.end ?? 'interrupted or in progress'}; commit: ${p.head ?? 'unavailable'}; gate: ${gate(p)}; findings: ${p.total ?? 'unknown'}; new: ${p.added?.length ?? 'unknown'}, resolved: ${p.resolved?.length ?? 'unknown'}, unchanged: ${p.unchanged?.length ?? 'unknown'}${p.error ? '; scan failed or interrupted' : ''}`);
+  lines.push('', '</details>');
   return lines.join('\n') + '\n';
 }
 

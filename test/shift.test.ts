@@ -25,6 +25,10 @@ test('six hour cadence records real scans, changes, gate and only triages new fi
   assert.equal(state.passes[3].unchanged?.length, 1); assert.equal(state.passes[0].gate, 'OK');
   const handover = await readFile(join(dir, 'handover.md'), 'utf8');
   assert.match(handover, /Sonar issue/); assert.doesNotMatch(handover, /topsecret|<script>/);
+  assert.match(handover, /Current triage: 1 issues; pending 0, running 0, done 1, failed 0, interrupted 0/);
+  assert.match(handover, /Scans: 0 failed; 0 interrupted or in progress\. Latest scan gate: OK/);
+  assert.ok(handover.indexOf('[Sonar issue]') < handover.indexOf('<details>'));
+  assert.match(handover, /<summary>Scan history<\/summary>/);
   await runShift(config(root, dir), deps); assert.equal(scans, 25);
 }));
 
@@ -40,4 +44,7 @@ test('restart preserves checkpoint, records gaps and does not replay missed pass
   assert.match(state.passes[1].error!, /failed/); assert.equal(state.passes[2].added?.length, 0);
   const handover = await readFile(join(dir, 'handover.md'), 'utf8');
   assert.match(handover, /not evidence of uninterrupted/); assert.doesNotMatch(handover, /topsecret/);
+  assert.match(handover, /Scans: 1 failed; 0 interrupted or in progress\. Latest scan gate: unavailable/);
+  assert.match(handover, /gate: unavailable; findings: unknown; new: unknown, resolved: unknown, unchanged: unknown; scan failed or interrupted/);
+  assert.doesNotMatch(handover, /gate: OK/);
 }));

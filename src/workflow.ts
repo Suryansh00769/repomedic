@@ -4,13 +4,25 @@ import { createHash, randomUUID } from 'node:crypto';
 import { acquireRunLock } from './lock.js';
 import { readReceipt, runDurableTask, taskObservation, type TaskReceipt } from './task.js';
 import { inspectCleanRepo, verifyChanges, runWorker, runTests } from './git.js';
-import { scanSonar, type Finding } from './sonar.js';
+import { latestAnalysis, scanSonar, type Finding } from './sonar.js';
 import { reviewWithOmega } from './omega.js';
 
 type Config = { root: string; stateDir: string; sonarUrl: string; sonarProject: string; sonarToken: string; sourcePrefix?: string; findingKey?: string; provider: string; model: string; apply: boolean; testArgv: string[] };
 type State = { version: 1; identity: string; root: string; head: string; phase: 'initial'|'scanned'|'reviewed'|'worker_started'|'worker_done'|'tests_started'|'done'; finding?: Finding; review?: string; workerOk?: boolean; scope?: {ok:boolean;reason:string;paths:string[]}; tests?: {ok:boolean;output:string}; outcome?: string; task?: { id: string; kind: 'worker'|'tests' }; deferred?: { phase: 'worker_started'|'tests_started'; observation: string } };
-type Dependencies = { scan: typeof scanSonar; review: typeof reviewWithOmega; worker: typeof runWorker; tests: typeof runTests; task?: typeof runDurableTask };
-const defaults: Dependencies = { scan: scanSonar, review: reviewWithOmega, worker: runWorker, tests: runTests, task: runDurableTask };
+type Dependencies = { scan: typeof scanSonar; analysis?: typeof latestAnalysis; review: typeof reviewWithOmega; worker: typeof runWorker; tests: typeof runTests; task?: typeof runDurableTask };
+const defaults: Dependencies = { scan: scanSonar, analysis: latestAnalysis, review: reviewWithOmega, worker: runWorker, tests: runTests, task: runDurableTask };
+
+async function checkAnalysis(config: Config, head: string, lookup?: typeof latestAnalysis, expectedId?: string) {
+  if (!config.apply || !lookup) return undefined;
+  const analysis = await lookup({ url: config.sonarUrl, project: config.sonarProject, token: config.sonarToken });
+  if (!analysis?.id || analysis.revision !== head) throw new Error('Repair blocked. Latest SonarQube revision is unavailable or differs from HEAD.');
+  if (expectedId && expectedId !== analysis.id) throw new Error('Repair blocked. SonarQube analysis changed. Start a fresh review.');
+  return analysis.id;
+}
+
+async function candidateHash(root: string, file: string) {
+  return createHash('sha256').update(await readFile(join(root, file))).digest('hex');
+}
 
 async function atomicJson(file: string, data: unknown) {
   const tmp = `${file}.${process.pid}.tmp`;
@@ -30,7 +42,7 @@ export async function runWorkflow(config: Config, deps: Dependencies = defaults)
   try {
     const stateFile = join(dir, 'checkpoint.json');
     const identity = createHash('sha256').update(JSON.stringify({ root, sonarUrl: config.sonarUrl, project: config.sonarProject, provider: config.provider, model: config.model, apply: config.apply, testArgv: config.testArgv, sourcePrefix: config.sourcePrefix, findingKey: config.findingKey })).digest('hex');
-    let state: State;
+    let state: State & { analysisId?: string; testedSha256?: string };
     try { state = JSON.parse(await readFile(stateFile, 'utf8')) as State; }
     catch (e) {
       if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
@@ -53,6 +65,9 @@ export async function runWorkflow(config: Config, deps: Dependencies = defaults)
     const consumeTests = async (receipt: Pick<TaskReceipt, 'ok'|'output'>) => {
       state.tests = { ok: receipt.ok, output: receipt.output };
       state.scope = await verifyChanges(root, state.finding!.path, state.head);
+      if (state.scope.ok && (!state.testedSha256 || state.testedSha256 !== await candidateHash(root, state.finding!.path))) {
+        state.scope = { ...state.scope, ok: false, reason: 'Cannot match the current file to the candidate sent for testing' };
+      }
       state.outcome = state.tests.ok && state.scope.ok ? 'Candidate passed tests and scope checks; human review required' : 'Verification failed; human review required';
       await save('done');
     };
@@ -69,7 +84,9 @@ export async function runWorkflow(config: Config, deps: Dependencies = defaults)
     }
     if (state.phase === 'initial') {
       if (await inspectCleanRepo(root) !== state.head) throw new Error('HEAD changed since checkpoint');
+      state.analysisId = await checkAnalysis(config, state.head, deps.analysis);
       const findings = await deps.scan({ root, url: config.sonarUrl, token: config.sonarToken, project: config.sonarProject, sourcePrefix: config.sourcePrefix });
+      await checkAnalysis(config, state.head, deps.analysis, state.analysisId);
       findings.sort ( (a, b) => a.path.localeCompare(b.path, 'en') || a.key.localeCompare(b.key, 'en') );
       state.finding = config.findingKey ? findings.find(finding => finding.key === config.findingKey) : findings[0];
       if (config.findingKey && !state.finding) throw new Error('Requested SonarQube finding is not open and eligible in this checkout');
@@ -86,6 +103,8 @@ export async function runWorkflow(config: Config, deps: Dependencies = defaults)
       if (!config.apply) { state.outcome = 'Advisory only; worker not started'; await save('done'); }
       else {
         const finding = state.finding!;
+        if (deps.analysis && !state.analysisId) throw new Error('Repair blocked. Start a fresh review to bind the SonarQube analysis.');
+        await checkAnalysis(config, state.head, deps.analysis, state.analysisId);
         // Persist a unique intent before dispatch. No branch ever re-launches this identity.
         const id = randomUUID();
         state.task = { id, kind: 'worker' };
@@ -99,6 +118,7 @@ export async function runWorkflow(config: Config, deps: Dependencies = defaults)
       state.scope = await verifyChanges(root, state.finding!.path, state.head);
       if (!state.workerOk || !state.scope.ok) { state.outcome = 'Worker failed or scope verification failed; tests not run'; await save('done'); }
       else {
+        state.testedSha256 = await candidateHash(root, state.finding!.path);
         const id = randomUUID();
         state.task = { id, kind: 'tests' };
         await save('tests_started');

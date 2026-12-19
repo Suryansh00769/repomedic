@@ -69,3 +69,30 @@ test('advisory mode never invokes worker or tests and mismatched config refuses 
   const state = await runWorkflow(config(root, dir, false), deps); assert.match(state.outcome!, /Advisory/);
   await assert.rejects(runWorkflow(config(root, dir, true), deps), /incompatible/);
 }));
+
+test('a stale analysis blocks edits before any model calls', async () => fixture(async (root, dir) => {
+  const deps = { ...dependencies(root), analysis: async () => ({ id: 'old', revision: '0'.repeat(40) }) };
+  deps.review = async () => { throw new Error('unexpected review'); };
+  await assert.rejects(runWorkflow(config(root, dir), deps), /differs from HEAD/);
+  assert.equal(await readFile(join(root, 'x.ts'), 'utf8'), 'before');
+}));
+
+test('a new analysis during review blocks Tirion even on the same commit', async () => fixture(async (root, dir) => {
+  const revision = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  let id = 'original';
+  const deps = { ...dependencies(root), analysis: async () => ({ id, revision }) };
+  deps.review = async () => { id = 'replacement'; return 'review'; };
+  await assert.rejects(runWorkflow(config(root, dir), deps), /analysis changed/);
+  assert.equal(await readFile(join(root, 'x.ts'), 'utf8'), 'before');
+}));
+
+test('a passing test receipt does not certify a different file at the same path', async () => fixture(async (root, dir) => {
+  const deps = dependencies(root);
+  deps.tests = async () => {
+    await writeFile(join(root, 'x.ts'), 'different');
+    return { ok: true, output: 'passed' };
+  };
+  const result = await runWorkflow(config(root, dir), deps);
+  assert.equal(result.scope?.ok, false);
+  assert.match(result.outcome!, /Verification failed/);
+}));
