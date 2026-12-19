@@ -1,0 +1,19 @@
+diff --git a/packages/http-fastify/src/types/fastify-http-request.ts b/packages/http-fastify/src/types/fastify-http-request.ts
+index 047a6e6..71af5b8 100644
+--- a/packages/http-fastify/src/types/fastify-http-request.ts
++++ b/packages/http-fastify/src/types/fastify-http-request.ts
+@@ -88,13 +88,7 @@ export class FastifyHttpRequest implements HttpRequest {
+     }
+ 
+     getHeader(name: string): string | string[] | undefined {
+-        const value = this.request.headers[name.toLowerCase()];
+-
+-        if (Array.isArray(value)) {
+-            return value;
+-        }
+-
+-        return value;
++        return this.request.headers[name.toLowerCase()];
+     }
+ 
+     async parseMultipart(definition: FileUploadDefinition): Promise<void> {

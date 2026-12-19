@@ -1,0 +1,6 @@
+{"timestamp":"2026-12-19T15:57:18.283Z","phase":"scanned"}
+{"timestamp":"2026-12-19T15:57:50.637Z","phase":"reviewed"}
+{"timestamp":"2026-12-19T15:57:50.961Z","phase":"worker_started"}
+{"timestamp":"2026-12-19T15:58:31.059Z","phase":"worker_done"}
+{"timestamp":"2026-12-19T15:58:31.403Z","phase":"tests_started"}
+{"timestamp":"2026-12-19T15:58:44.538Z","phase":"done"}

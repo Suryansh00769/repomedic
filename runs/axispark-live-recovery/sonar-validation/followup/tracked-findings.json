@@ -1,0 +1,48 @@
+{
+  "checkedAtUtc": "2026-12-19T16:26:54.7120634Z",
+  "previousRevision": "9b021e6700a5f82440d91e695820eb1475a2a800",
+  "revision": "ffb587a640ef90361d4c1ce8953e2d3ad91783e8",
+  "originalIssueKeys": [
+    "AaKPFjp1sHYeWLqg405b",
+    "AaKPFjnzsHYeWLqg405a"
+  ],
+  "issues": [
+    {
+      "key": "AaKPFjp1sHYeWLqg405b",
+      "rule": "typescript:S7059",
+      "component": "suryansh00769_repomedic-axispark-repair-validation:src/adapter/fastify-http-adapter.ts",
+      "line": null,
+      "status": "CLOSED",
+      "resolution": "FIXED",
+      "issueStatus": "FIXED",
+      "message": "Refactor this asynchronous operation outside of the constructor.",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        },
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ]
+    },
+    {
+      "key": "AaKPFjnzsHYeWLqg405a",
+      "rule": "typescript:S3516",
+      "component": "suryansh00769_repomedic-axispark-repair-validation:src/types/fastify-http-request.ts",
+      "line": null,
+      "status": "CLOSED",
+      "resolution": "FIXED",
+      "issueStatus": "FIXED",
+      "message": "Refactor this function to not always return the same value.",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "BLOCKER"
+        }
+      ]
+    }
+  ],
+  "remainingOpen": []
+}

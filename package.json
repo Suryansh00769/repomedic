@@ -9,7 +9,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test --test-concurrency=1 dist/test/*.test.js",
-    "start": "node dist/src/cli.js"
+    "start": "node dist/src/cli.js",
+    "verify:evidence": "node scripts/verify-evidence.mjs"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.5.0",

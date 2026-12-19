@@ -1,0 +1,8 @@
+{
+  "originalUpstreamIssue": "AaHRmeX0Y0HJNebGtjUD",
+  "baselineOpenS4144": 0,
+  "candidateOpenS4144": 0,
+  "confirmedFixedIssueKeys": [],
+  "candidateQualityGatePassed": true,
+  "candidateCommit": "9b021e6700a5f82440d91e695820eb1475a2a800"
+}

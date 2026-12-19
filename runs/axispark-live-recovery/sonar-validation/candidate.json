@@ -1,0 +1,84 @@
+{
+  "project": "suryansh00769_repomedic-axispark-repair-validation",
+  "checkedAtUtc": "2026-12-19T16:16:59.2885305Z",
+  "revision": "9b021e6700a5f82440d91e695820eb1475a2a800",
+  "analysisId": "1fd30f07-22be-41b7-898d-fcae070d64fc",
+  "analysisDate": "2026-12-19T21:45:56+05:30",
+  "task": {
+    "id": "AaKPF4XHThlwnxbdS-SA",
+    "status": "SUCCESS",
+    "executedAt": "2026-12-19T21:46:54+05:30",
+    "executionTimeMs": 1467
+  },
+  "qualityGate": {
+    "status": "OK",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "periods": [
+      {
+        "index": 1,
+        "mode": "previous_version",
+        "date": "2026-12-19T21:43:37+05:30"
+      }
+    ],
+    "ignoredConditions": false
+  },
+  "file": {
+    "id": "AaKPFjcbsHYeWLqg405K",
+    "key": "suryansh00769_repomedic-axispark-repair-validation:src/types/fastify-http-response.ts",
+    "name": "fastify-http-response.ts",
+    "qualifier": "FIL",
+    "path": "src/types/fastify-http-response.ts",
+    "language": "ts",
+    "measures": [
+      {
+        "metric": "coverage",
+        "value": "0.0",
+        "bestValue": false
+      },
+      {
+        "metric": "ncloc",
+        "value": "64"
+      }
+    ]
+  },
+  "rule": "typescript:S4144",
+  "issueCount": 0,
+  "issues": [],
+  "jest": [
+    "Test Suites: 6 passed, 6 total",
+    "Tests:       98 passed, 98 total"
+  ]
+}

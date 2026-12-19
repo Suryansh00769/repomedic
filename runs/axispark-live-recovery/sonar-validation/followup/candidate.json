@@ -1,0 +1,102 @@
+{
+  "project": "suryansh00769_repomedic-axispark-repair-validation",
+  "checkedAtUtc": "2026-12-19T16:26:53.8437144Z",
+  "revision": "ffb587a640ef90361d4c1ce8953e2d3ad91783e8",
+  "analysisId": "205f5650-f1c6-4ece-88fa-f49f4e2544df",
+  "analysisDate": "2026-12-19T21:55:53+05:30",
+  "task": {
+    "id": "AaKPIJAZefOcOpzrx_zQ",
+    "status": "SUCCESS",
+    "executedAt": "2026-12-19T21:56:47+05:30",
+    "executionTimeMs": 1520
+  },
+  "qualityGate": {
+    "status": "OK",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "100.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "periods": [
+      {
+        "index": 1,
+        "mode": "previous_version",
+        "date": "2026-12-19T21:43:37+05:30"
+      }
+    ],
+    "ignoredConditions": false
+  },
+  "file": {
+    "id": "AaKPFjcbsHYeWLqg405K",
+    "key": "suryansh00769_repomedic-axispark-repair-validation:src/types/fastify-http-response.ts",
+    "name": "fastify-http-response.ts",
+    "qualifier": "FIL",
+    "path": "src/types/fastify-http-response.ts",
+    "language": "ts",
+    "measures": [
+      {
+        "metric": "coverage",
+        "value": "100.0",
+        "bestValue": true
+      },
+      {
+        "metric": "ncloc",
+        "value": "64"
+      }
+    ]
+  },
+  "rule": "typescript:S4144",
+  "issueCount": 0,
+  "issues": [],
+  "openProjectIssueCount": 0,
+  "openProjectIssues": [],
+  "jest": [
+    "Test Suites: 6 passed, 6 total",
+    "Tests:       99 passed, 99 total"
+  ]
+}

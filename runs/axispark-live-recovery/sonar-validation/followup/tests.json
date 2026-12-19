@@ -1,0 +1,14 @@
+{
+  "revision": "ffb587a640ef90361d4c1ce8953e2d3ad91783e8",
+  "parent": "9b021e6700a5f82440d91e695820eb1475a2a800",
+  "startedAtUtc": "2026-12-19T16:23:17.9122579Z",
+  "finishedAtUtc": "2026-12-19T16:23:27.4342615Z",
+  "node": "v24.13.1",
+  "exitCode": 0,
+  "summary": [
+    "Test Suites: 6 passed, 6 total",
+    "Tests:       99 passed, 99 total",
+    "Snapshots:   0 total",
+    "Time:        8.689 s"
+  ]
+}

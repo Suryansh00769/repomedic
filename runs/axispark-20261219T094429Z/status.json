@@ -1,0 +1,18 @@
+{
+  "repomedicCommit": "ca9465826f3846734d89277d106b3a0d3daa56f6",
+  "sonarProject": "axisparkjs-http-fastify",
+  "started": "2026-12-19T09:44:38.236Z",
+  "scheduledEnd": "2026-12-19T15:44:38.236Z",
+  "ended": "2026-12-19T15:44:40.179Z",
+  "sessions": 1,
+  "scansCompleted": 25,
+  "scansFailed": 0,
+  "triage": {
+    "done": 5
+  },
+  "longestGapBetweenScanStartsSeconds": 900.015,
+  "elapsedSeconds": 21601.943,
+  "code": 0,
+  "signal": null,
+  "status": "completed"
+}

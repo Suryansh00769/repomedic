@@ -1,0 +1,85 @@
+diff --git a/packages/http-fastify/src/adapter/fastify-http-adapter.spec.ts b/packages/http-fastify/src/adapter/fastify-http-adapter.spec.ts
+index 9acbbf9..3f6cd3c 100644
+--- a/packages/http-fastify/src/adapter/fastify-http-adapter.spec.ts
++++ b/packages/http-fastify/src/adapter/fastify-http-adapter.spec.ts
+@@ -91,18 +91,31 @@ describe('FastifyHttpAdapter', () => {
+         jest.clearAllMocks();
+     });
+ 
+-    describe('constructor', () => {
++    describe('Fastify instance creation', () => {
+         it('should not trust any proxy by default', () => {
+-            new FastifyHttpAdapter(baseConfig, axisparkConfig as any);
++            const adapter = new FastifyHttpAdapter(baseConfig, axisparkConfig as any);
++            expect(fastify).not.toHaveBeenCalled();
++            adapter.getHttpServer();
+ 
+             expect(fastify).toHaveBeenCalledWith({ trustProxy: false });
+         });
+ 
+         it.each([true, 1, '10.0.0.0/8', ['loopback', '10.0.0.0/8']])('should create the Fastify instance with trustProxy %p', (trustProxy) => {
+-            new FastifyHttpAdapter({ ...baseConfig, trustProxy }, axisparkConfig as any);
++            const adapter = new FastifyHttpAdapter({ ...baseConfig, trustProxy }, axisparkConfig as any);
++            adapter.getHttpServer();
+ 
+             expect(fastify).toHaveBeenCalledWith({ trustProxy });
+         });
++
++        it('should reuse the same Fastify instance before and after initialization', async () => {
++            const adapter = new FastifyHttpAdapter(baseConfig, axisparkConfig as any);
++            const server = adapter.getHttpServer();
++
++            await adapter.initialize();
++
++            expect(adapter.getHttpServer()).toBe(server);
++            expect(fastify).toHaveBeenCalledTimes(1);
++        });
+     });
+ 
+     describe('initialize', () => {
+diff --git a/packages/http-fastify/src/adapter/fastify-http-adapter.ts b/packages/http-fastify/src/adapter/fastify-http-adapter.ts
+index df13258..4daff46 100644
+--- a/packages/http-fastify/src/adapter/fastify-http-adapter.ts
++++ b/packages/http-fastify/src/adapter/fastify-http-adapter.ts
+@@ -23,7 +23,8 @@ import os from 'node:os';
+  */
+ @Injectable()
+ export class FastifyHttpAdapter implements HttpAdapter {
+-    private readonly app: FastifyInstance;
++    private instance?: FastifyInstance;
++    private readonly trustProxy: FastifyServerOptions['trustProxy'];
+     private readonly registeredRoutes: RouteDefinition[] = [];
+ 
+     constructor(
+@@ -33,7 +34,11 @@ export class FastifyHttpAdapter implements HttpAdapter {
+         private readonly axisparkConfig: AxiSparkConfig
+     ) {
+         // Fastify accepts the number of trusted proxies at runtime, although its types do not include numbers.
+-        this.app = fastify({ trustProxy: (this.options.trustProxy ?? false) as FastifyServerOptions['trustProxy'] });
++        this.trustProxy = (options.trustProxy ?? false) as FastifyServerOptions['trustProxy'];
++    }
++
++    private get app(): FastifyInstance {
++        return (this.instance ??= fastify({ trustProxy: this.trustProxy }));
+     }
+ 
+     async initialize(): Promise<void> {
+diff --git a/packages/http-fastify/src/types/fastify-http-request.ts b/packages/http-fastify/src/types/fastify-http-request.ts
+index 047a6e6..71af5b8 100644
+--- a/packages/http-fastify/src/types/fastify-http-request.ts
++++ b/packages/http-fastify/src/types/fastify-http-request.ts
+@@ -88,13 +88,7 @@ export class FastifyHttpRequest implements HttpRequest {
+     }
+ 
+     getHeader(name: string): string | string[] | undefined {
+-        const value = this.request.headers[name.toLowerCase()];
+-
+-        if (Array.isArray(value)) {
+-            return value;
+-        }
+-
+-        return value;
++        return this.request.headers[name.toLowerCase()];
+     }
+ 
+     async parseMultipart(definition: FileUploadDefinition): Promise<void> {

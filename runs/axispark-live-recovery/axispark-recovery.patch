@@ -1,0 +1,52 @@
+diff --git a/packages/http-fastify/src/types/fastify-http-response.ts b/packages/http-fastify/src/types/fastify-http-response.ts
+index 51ffb7f..01d50bf 100644
+--- a/packages/http-fastify/src/types/fastify-http-response.ts
++++ b/packages/http-fastify/src/types/fastify-http-response.ts
+@@ -5,6 +5,16 @@ import { HttpResponse } from '@axisparkjs/http';
+ import { SerializeOptions } from '@fastify/cookie';
+ import { FastifyReply } from 'fastify';
+ 
++function resolveOnFinishOrClose(raw: FastifyReply['raw'], resolve: () => void): void {
++    const done = () => {
++        raw.off('finish', done);
++        raw.off('close', done);
++        resolve();
++    };
++    raw.once('finish', done);
++    raw.once('close', done);
++}
++
+ export class FastifyHttpResponse implements HttpResponse {
+     constructor(private readonly response: FastifyReply) {}
+ 
+@@ -38,14 +48,7 @@ export class FastifyHttpResponse implements HttpResponse {
+ 
+     file(filePath: string): Promise<void> {
+         return new Promise((resolve) => {
+-            const raw = this.response.raw;
+-            const done = () => {
+-                raw.off('finish', done);
+-                raw.off('close', done);
+-                resolve();
+-            };
+-            raw.once('finish', done);
+-            raw.once('close', done);
++            resolveOnFinishOrClose(this.response.raw, resolve);
+             // The file is sent from its own folder, so the path does not depend on the root of the static files,
+             // and the Content-Type is only set from the extension when the result has not set it.
+             this.response.sendFile(path.basename(filePath), path.dirname(filePath), {
+@@ -58,13 +61,7 @@ export class FastifyHttpResponse implements HttpResponse {
+     async stream(stream: NodeJS.ReadableStream): Promise<void> {
+         const raw = this.response.raw;
+         const sent = new Promise<void>((resolve) => {
+-            const done = () => {
+-                raw.off('finish', done);
+-                raw.off('close', done);
+-                resolve();
+-            };
+-            raw.once('finish', done);
+-            raw.once('close', done);
++            resolveOnFinishOrClose(raw, resolve);
+         });
+         // Fastify sends the PassThrough: pipeline() destroys it, and so the connection, when the source fails,
+         // and destroys the source when the client closes the connection.

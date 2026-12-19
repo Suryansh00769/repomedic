@@ -1,12 +1,42 @@
 # RepoMedic
 
-A narrow human-in-the-loop maintainability experiment for an **authorized**, local JavaScript/TypeScript Git worktree. A one-run command selects at most one unresolved SonarQube code smell, runs a two-agent Omega triage/review workflow, and optionally asks Tirion to make a candidate edit. A separate advisory shift periodically queries SonarQube and produces a morning handover. Neither commits, merges, or pushes. No six-hour run or live integration is claimed. This work was done mainly via Tirion, with supplementary Codex assistance.
+RepoMedic watches SonarQube for new JavaScript and TypeScript maintenance issues and prepares a morning review queue. In a separate repair run, two Omega agents brief Tirion on one finding, check the resulting file against the approved scope, and leave the final decision to a maintainer.
+
+**What happens if the process dies during testing?** In a live AxisPark repair, the original test supervisor finished all 98 tests. A second process recovered the result from disk. One worker ran, one test job ran, and the patch matched byte for byte across the restart.
+
+[Morning report](runs/README.md) · [Six-hour log](runs/axispark-20261219T094429Z/run.jsonl) · [Crash timeline](runs/axispark-live-recovery/README.md) · [RepoMedic main quality gate](https://sonarcloud.io/summary/overall?id=Suryansh00769_repomedic&branch=main)
+
+## Verify the evidence
+
+Run `npm run verify:evidence` with Node.js 22.18+ from the repository root. It checks the saved timestamps, task IDs, patch digest, test counts and SonarQube results offline. Run `npm ci` and `npm test` to exercise the software, including real process termination with controlled test fixtures. To focus on recovery, use `node --test dist/test/recovery.integration.test.js` after building.
+
+| Stage | What ran | Result |
+| --- | --- | --- |
+| [Unattended shift](runs/axispark-20261219T094429Z/status.json) | 25 reads of the public AxisPark Fastify analysis over six hours | Five new findings reviewed by Omega in one session. Later reads reused those reviews. |
+| [Separate repair](runs/axispark-live-recovery/README.md) | Omega triage → Omega review → Tirion → scope check → Jest → recovery | One response handler patch, 98 passing tests, and a [passing gate on the candidate](runs/axispark-live-recovery/sonar-validation/candidate.json). |
+| [Maintainer follow-up](runs/axispark-live-recovery/sonar-validation/followup/README.md) | Two additional fixes with Codex assistance, a regression test and a separate Cloud scan | SonarQube closed both issues, 99 tests passed and the private Fastify validation project had zero open issues. |
+
+The public upstream project, private validation project and RepoMedic main branch each have their own analysis history. The local AxisPark patches remain proposals. A maintainer runs the candidate scan separately and decides whether to publish a change. RepoMedic never commits, merges or pushes.
+
+## How the crew works
+
+1. The [Sonar client](src/sonar.ts) looks up eligible findings. Apply mode checks that the latest analysis matches the clean checkout before review and again before dispatch.
+2. [Omega](src/omega.ts) gives the triage agent the finding metadata. The reviewer checks its advice for risks and passes the brief to the repair workflow. Omega persists its graph and advisory memory separately.
+3. The [workflow](src/workflow.ts) records the approved file and task identity before dispatching Tirion. Local checks compare the file digest before and after tests. The [supervisor](src/task-supervisor.ts) saves completion receipts so a restart can recover completed work. An uncertain dispatch goes to a human.
+
+Built primarily with Tirion during Night Shift. Codex helped with integration, hardening, evidence collection, validation and documentation. Groq hosted the models used by the Omega agents in the live runs.
+
+### Try the pull-the-plug test
+
+Run `npm run build` and configure a disposable target as below. Start `node dist/src/cli.js --apply`. Watch the private `events.jsonl` from another terminal and terminate the CLI process alone after `tests_started`. Leave the detached supervisor running. Wait for the matching `tasks/<id>.receipt.json` and rerun the same command with the same state directory. Check that the report has the same test ID and the journal has one worker start and one test start. Restarting before a receipt arrives produces a deferred result requiring inspection. Use the offline integration tests to exercise both paths deterministically.
+
+The [second live drill](runs/axispark-second-drill/recovery.jsonl) ran against a newer AxisPark revision with the additional revision and digest checks. It is independent of the earlier Cloud scans. In-flight checkpoints from earlier builds can lack the new analysis or file identity. Finish active jobs using their original build.
 
 ## Requirements and setup
 
 - Node.js 22.18+, npm, Git; a clean committed target repository; an existing SonarQube analysis matching that checkout; and network access to SonarQube and the model provider.
 - For `--apply`, an installed and configured `tirion` CLI supporting `--prompt`, `--prompt-permission-mode fail-on-ask`, and `--timeout`. Its own provider/authentication and permissions must be configured separately.
-- Install dependencies with `npm install`, then `npm run build`. Run `npm test` for the offline suite.
+- Install dependencies with `npm ci`, then `npm run build`. Run `npm test` for the offline suite.
 - Export the variables described in `.env.example` in your shell. The file is documentation, **not automatically loaded**. Never commit tokens or keys. `OMEGA_PROVIDER` and `OMEGA_MODEL` are combined as Omega's `provider:model` route; set the provider's own API-key environment variable. Provider routing and credentials are handled by Omega.
 - The state directory must be outside and not contain the target repository. Use a new, private state directory per run. It can hold source-derived findings, model output, test output, metadata, and Omega key material; protect and delete it accordingly. In particular, the Omega memory event log, report and application checkpoint are not encrypted by RepoMedic. Do not scan secrets or repositories you are not authorized to send to the configured provider. Only the finding metadata is deliberately sent to Omega; Tirion may read additional repository content and transmit it through its configured provider.
 
@@ -17,12 +47,13 @@ $env:REPOMEDIC_ROOT = 'C:\work\authorized-repo'
 $env:REPOMEDIC_STATE_DIR = 'C:\work\repomedic-runs\run-001'
 $env:SONAR_URL = 'https://sonarqube.example.com'
 $env:SONAR_PROJECT = 'my-project'
-$env:SONAR_TOKEN = '<set privately>'
+# Set SONAR_TOKEN privately if your project requires it.
 $env:OMEGA_PROVIDER = 'openai'
 $env:OMEGA_MODEL = '<model>'
 # Also set the provider credential in the environment, not in a committed file.
 npm start
 # Optional, explicit mutation mode; test executable and arguments, not a shell command:
+$env:REPOMEDIC_STATE_DIR = 'C:\work\repomedic-runs\run-002'
 $env:REPOMEDIC_TEST_ARGV = '["node","--test"]'
 npm start -- --apply
 ```
@@ -53,6 +84,6 @@ Omega encrypts its workflow run store with `OMEGA_STORE_KEY`, or creates a key u
 
 The test suite uses mocked Sonar responses, temporary Git repositories, injected worker/test functions, and a scripted model with the real Omega workflow/checkpointer/memory APIs. Integration tests terminate and restart real workflow processes during injected worker/test calls and during an actual detached test subprocess; they cover both receipt recovery and a deferred report when the subprocess is still running. They do not exercise a real Tirion process, hard power loss, PID reuse, network filesystems, or every crash window. File sync and rename are not a guarantee against hardware or OS power failure. It is not evidence of a live SonarQube, provider, or Tirion repair run. The shift supports multi-finding advisory triage, but there is no multi-finding repair, baseline-test comparison, patch isolation, automatic merge, or guarantee that a passing test proves a fix. Sonar findings, model output, and worker output are untrusted; review them accordingly. Test and report data can contain sensitive information, and no redaction guarantee is made.
 
-MIT licensed; see `LICENSE`.
+RepoMedic uses the [MIT license](LICENSE). The AxisPark patch excerpts are covered by the [AxisPark Apache 2.0 license](runs/AXISPARK-LICENSE).
 
 For a one-off repair of a known open issue, set `SONAR_ISSUE_KEY` before running `npm start -- --apply`. RepoMedic checks that the selected issue is present in the live SonarQube response. For a separately analyzed monorepo package, set `SONAR_SOURCE_PREFIX` to its repository-relative directory. Public SonarQube projects can be read without a token when their API permits anonymous access.

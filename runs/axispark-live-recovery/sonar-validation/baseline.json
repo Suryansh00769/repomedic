@@ -1,0 +1,44 @@
+{
+  "project": "suryansh00769_repomedic-axispark-repair-validation",
+  "checkedAtUtc": "2026-12-19T16:15:34.7780604Z",
+  "revision": "1f3b4d6df8f40552cf15851a44ffc8d508ca138d",
+  "analysisId": "67c81092-05a1-4132-aaa7-b54b259a1259",
+  "analysisDate": "2026-12-19T21:43:37+05:30",
+  "task": {
+    "id": "AaKPFjSrsHh71aiL1Yfo",
+    "status": "SUCCESS",
+    "executedAt": "2026-12-19T21:45:28+05:30",
+    "executionTimeMs": 1687
+  },
+  "qualityGate": {
+    "status": "NONE",
+    "conditions": [],
+    "periods": []
+  },
+  "file": {
+    "id": "AaKPFjcbsHYeWLqg405K",
+    "key": "suryansh00769_repomedic-axispark-repair-validation:src/types/fastify-http-response.ts",
+    "name": "fastify-http-response.ts",
+    "qualifier": "FIL",
+    "path": "src/types/fastify-http-response.ts",
+    "language": "ts",
+    "measures": [
+      {
+        "metric": "coverage",
+        "value": "0.0",
+        "bestValue": false
+      },
+      {
+        "metric": "ncloc",
+        "value": "68"
+      }
+    ]
+  },
+  "rule": "typescript:S4144",
+  "issueCount": 0,
+  "issues": [],
+  "jest": [
+    "Test Suites: 6 passed, 6 total",
+    "Tests:       98 passed, 98 total"
+  ]
+}

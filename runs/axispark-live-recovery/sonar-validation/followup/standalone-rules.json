@@ -1,0 +1,67 @@
+{
+  "checkedAtUtc": "2026-12-19T16:26:13.146Z",
+  "verification": "Standalone SonarSource ESLint plugin 4.2.3 with TypeScript type information",
+  "rules": [
+    {
+      "id": "S7059",
+      "file": "packages/http-fastify/src/adapter/fastify-http-adapter.ts",
+      "eslintRule": "sonarjs/no-async-constructor"
+    },
+    {
+      "id": "S3516",
+      "file": "packages/http-fastify/src/types/fastify-http-request.ts",
+      "eslintRule": "sonarjs/no-invariant-returns"
+    },
+    {
+      "id": "S4144",
+      "file": "packages/http-fastify/src/types/fastify-http-response.ts",
+      "eslintRule": "sonarjs/no-identical-functions"
+    }
+  ],
+  "previous": {
+    "revision": "9b021e6700a5f82440d91e695820eb1475a2a800",
+    "results": [
+      {
+        "path": "packages/http-fastify/src/adapter/fastify-http-adapter.ts",
+        "messages": [
+          {
+            "ruleId": "sonarjs/no-async-constructor",
+            "line": 36,
+            "message": "Refactor this asynchronous operation outside of the constructor."
+          }
+        ]
+      },
+      {
+        "path": "packages/http-fastify/src/types/fastify-http-request.ts",
+        "messages": [
+          {
+            "ruleId": "sonarjs/no-invariant-returns",
+            "line": 90,
+            "message": "Refactor this function to not always return the same value."
+          }
+        ]
+      },
+      {
+        "path": "packages/http-fastify/src/types/fastify-http-response.ts",
+        "messages": []
+      }
+    ]
+  },
+  "followup": {
+    "revision": "ffb587a640ef90361d4c1ce8953e2d3ad91783e8",
+    "results": [
+      {
+        "path": "packages/http-fastify/src/adapter/fastify-http-adapter.ts",
+        "messages": []
+      },
+      {
+        "path": "packages/http-fastify/src/types/fastify-http-request.ts",
+        "messages": []
+      },
+      {
+        "path": "packages/http-fastify/src/types/fastify-http-response.ts",
+        "messages": []
+      }
+    ]
+  }
+}
