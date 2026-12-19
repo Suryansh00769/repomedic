@@ -18,7 +18,7 @@ async function main() {
   }
   const url = new URL(required('SONAR_URL'));
   if (url.username || url.password || url.search || url.hash || (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)))) throw new Error('SONAR_URL must be HTTPS (HTTP allowed only on localhost), without credentials, query, or fragment');
-  const config = { root: required('REPOMEDIC_ROOT'), stateDir: resolveStateDir(required('REPOMEDIC_STATE_DIR')), sonarUrl: url.toString(), sonarProject: required('SONAR_PROJECT'), sonarToken: process.env.SONAR_TOKEN ?? '', sourcePrefix: process.env.SONAR_SOURCE_PREFIX || undefined, provider: required('OMEGA_PROVIDER'), model: required('OMEGA_MODEL'), apply, testArgv: testArgv as string[] };
+  const config = { root: required('REPOMEDIC_ROOT'), stateDir: resolveStateDir(required('REPOMEDIC_STATE_DIR')), sonarUrl: url.toString(), sonarProject: required('SONAR_PROJECT'), sonarToken: process.env.SONAR_TOKEN ?? '', sourcePrefix: process.env.SONAR_SOURCE_PREFIX || undefined, findingKey: process.env.SONAR_ISSUE_KEY || undefined, provider: required('OMEGA_PROVIDER'), model: required('OMEGA_MODEL'), apply, testArgv: testArgv as string[] };
   if (shift) { await runShift(config); console.log(`RepoMedic shift finished. Private handover: ${config.stateDir}`); return; }
   const result = await runWorkflow(config);
   console.log(`RepoMedic: ${result.outcome}. Report: ${resolveStateDir(required('REPOMEDIC_STATE_DIR'))}`);
