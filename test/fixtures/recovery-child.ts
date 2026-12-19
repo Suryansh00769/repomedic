@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { appendFile, mkdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { isAbsolute, join } from 'node:path';
 import { runWorkflow } from '../../src/workflow.js';
 import { runDurableTask } from '../../src/task.js';
 
@@ -16,7 +16,11 @@ const ready = join(base, 'ready');
 if (mode === 'initial') {
   await mkdir(root);
   await mkdir(stateDir);
-  const git = (...args: string[]) => execFileSync('git', ['-C', root, ...args], { stdio: 'pipe' });
+  const gitPath = process.env.REPOMEDIC_TEST_GIT ?? (process.platform === 'win32'
+    ? join(process.env.ProgramFiles ?? 'C:\\Program Files', 'Git', 'cmd', 'git.exe')
+    : '/usr/bin/git');
+  if (!isAbsolute(gitPath)) throw new Error('REPOMEDIC_TEST_GIT must be an absolute path');
+  const git = (...args: string[]) => execFileSync(gitPath, ['-C', root, ...args], { stdio: 'pipe' });
   git('init');
   git('config', 'user.email', 'test@example.invalid');
   git('config', 'user.name', 'Test');
