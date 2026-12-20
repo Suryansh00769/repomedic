@@ -114,7 +114,7 @@ function verifyScans() {
   }
   assert.equal(final.openProjectIssueCount, 0);
   assert.deepEqual(tracked.issues.map(issue => issue.key).sort(compareStrings), [...tracked.originalIssueKeys].sort(compareStrings));
-  assert.deepEqual(tracked.issues.map(issue => issue.rule).sort(compareStrings), ['typescript:S3516', 'typescript:S7059']);
+  assert.deepEqual(tracked.issues.map(issue => issue.rule).sort(), ['typescript:S3516', 'typescript:S7059']);
   assert.ok(tracked.issues.every(issue => issue.issueStatus === 'FIXED'));
   console.log('Validation verified | two passing gates | S3516 and S7059 fixed | 99 tests passed');
 }
