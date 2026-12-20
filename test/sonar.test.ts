@@ -41,6 +41,23 @@ test('candidate gate passes only on an exact analyzed commit with an OK gate', a
   } finally { globalThis.fetch = original; }
 });
 
+test('candidate gate rejects blank analysis IDs without fetching a gate', async () => {
+  const original = globalThis.fetch;
+  const revision = 'a'.repeat(40);
+  let calls = 0;
+  try {
+    for (const key of ['', ' \t\n']) {
+      globalThis.fetch = async input => {
+        calls++;
+        assert.equal(new URL(String(input)).pathname, '/api/project_analyses/search');
+        return Response.json({ analyses: [{ key, revision }] });
+      };
+      assert.deepEqual(await checkCandidateGate(options(''), revision), { revision, decision: 'unavailable' });
+    }
+    assert.equal(calls, 2);
+  } finally { globalThis.fetch = original; }
+});
+
 test('filters unsafe and non-source paths and maps valid issues', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'sonar-test-'));
   const original = globalThis.fetch;

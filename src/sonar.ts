@@ -67,7 +67,7 @@ export async function latestAnalysis(options: SonarConnection): Promise<{ id: st
   const body: unknown = await response.json();
   if (!isRecord(body) || !Array.isArray(body.analyses)) return undefined;
   const analysis: unknown = body.analyses[0];
-  return isRecord(analysis) && typeof analysis.key === 'string' && typeof analysis.revision === 'string'
+  return isRecord(analysis) && typeof analysis.key === 'string' && analysis.key.trim() !== '' && typeof analysis.revision === 'string'
     ? { id: analysis.key, revision: analysis.revision }
     : undefined;
 }
