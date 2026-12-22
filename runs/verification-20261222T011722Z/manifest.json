@@ -1,0 +1,241 @@
+{
+  "started": "2026-12-22T01:17:24.769Z",
+  "deadline": "2026-12-22T07:17:24.769Z",
+  "durationMinutes": 360,
+  "targets": [
+    {
+      "name": "AxisPark",
+      "revision": "fb91c48559470fc6156b9a665ee3b8e27862f217"
+    },
+    {
+      "name": "AxisPark (analyzed baseline)",
+      "revision": "fe5135d73ae63f2a49f5fa578fade628915e495a"
+    },
+    {
+      "name": "RepoMedic",
+      "revision": "ae01602a6ed3d8198ca435a4488cabd321b0a064"
+    }
+  ],
+  "jobs": [
+    {
+      "at": 0,
+      "repo": "AxisPark",
+      "label": "Filesystem and manifest scanning",
+      "review": false,
+      "kind": "jest",
+      "package": "core",
+      "pattern": "file-system-scanner.spec.ts|manifest-scanner.spec.ts|null-scanner.spec.ts"
+    },
+    {
+      "at": 4,
+      "repo": "RepoMedic",
+      "label": "Checkpoint and workflow regression",
+      "review": false,
+      "kind": "node-test",
+      "suite": "workflow.test.js"
+    },
+    {
+      "at": 9,
+      "repo": "AxisPark (analyzed baseline)",
+      "label": "Live SonarQube findings on pinned Fastify revision",
+      "review": true,
+      "kind": "sonar-scan"
+    },
+    {
+      "at": 15,
+      "repo": "AxisPark",
+      "label": "File and stream response handling",
+      "review": false,
+      "kind": "jest",
+      "package": "http-fastify",
+      "pattern": "fastify-http-response.spec.ts"
+    },
+    {
+      "at": 30,
+      "repo": "RepoMedic",
+      "label": "Recovery after termination",
+      "review": true,
+      "kind": "node-test",
+      "suite": "recovery.integration.test.js"
+    },
+    {
+      "at": 45,
+      "repo": "AxisPark",
+      "label": "Session behavior",
+      "review": false,
+      "kind": "jest",
+      "package": "http-fastify",
+      "pattern": "fastify-http-session.spec.ts"
+    },
+    {
+      "at": 60,
+      "repo": "RepoMedic",
+      "label": "SonarQube response handling and revision checks",
+      "review": false,
+      "kind": "node-test",
+      "suite": "sonar.test.js"
+    },
+    {
+      "at": 75,
+      "repo": "AxisPark",
+      "label": "HTTP adapter startup",
+      "review": true,
+      "kind": "jest",
+      "package": "http-fastify",
+      "pattern": "fastify-http-adapter.server.spec.ts"
+    },
+    {
+      "at": 90,
+      "repo": "RepoMedic",
+      "label": "Repository change scope and Git checks",
+      "review": false,
+      "kind": "node-test",
+      "suite": "git.test.js"
+    },
+    {
+      "at": 105,
+      "repo": "AxisPark",
+      "label": "HTTP request routing",
+      "review": false,
+      "kind": "jest",
+      "package": "http-fastify",
+      "pattern": "fastify-http-adapter.spec.ts"
+    },
+    {
+      "at": 120,
+      "repo": "RepoMedic",
+      "label": "Shift scheduling and gate reporting",
+      "review": true,
+      "kind": "node-test",
+      "suite": "shift.test.js"
+    },
+    {
+      "at": 135,
+      "repo": "AxisPark",
+      "label": "HTTP plugin options",
+      "review": false,
+      "kind": "jest",
+      "package": "http-fastify",
+      "pattern": "http-plugin-options-factory.spec.ts"
+    },
+    {
+      "at": 150,
+      "repo": "RepoMedic",
+      "label": "Run ownership and locking",
+      "review": false,
+      "kind": "node-test",
+      "suite": "lock.test.js"
+    },
+    {
+      "at": 165,
+      "repo": "AxisPark",
+      "label": "Environment configuration",
+      "review": true,
+      "kind": "jest",
+      "package": "core",
+      "pattern": "settings-loader.spec.ts|env-settings.spec.ts|env-reader.spec.ts"
+    },
+    {
+      "at": 180,
+      "repo": "RepoMedic",
+      "label": "Omega checkpoint and advisory memory",
+      "review": false,
+      "kind": "node-test",
+      "suite": "omega.test.js"
+    },
+    {
+      "at": 195,
+      "repo": "AxisPark",
+      "label": "Plugin lifecycle and configuration",
+      "review": false,
+      "kind": "jest",
+      "package": "core",
+      "pattern": "plugin-registry.spec.ts|plugin.spec.ts|plugin-config-mismatch.spec.ts"
+    },
+    {
+      "at": 210,
+      "repo": "RepoMedic",
+      "label": "TypeScript build verification",
+      "review": true,
+      "kind": "typecheck"
+    },
+    {
+      "at": 225,
+      "repo": "AxisPark",
+      "label": "Manifest and scanner rules",
+      "review": false,
+      "kind": "jest",
+      "package": "core",
+      "pattern": "scanner-patterns.spec.ts|manifest-reader.spec.ts|manifest-generator.spec.ts|scanner-filter.spec.ts"
+    },
+    {
+      "at": 240,
+      "repo": "RepoMedic",
+      "label": "Published shift and recovery evidence verification",
+      "review": false,
+      "kind": "evidence"
+    },
+    {
+      "at": 255,
+      "repo": "AxisPark",
+      "label": "Health checks and health engine",
+      "review": true,
+      "kind": "jest",
+      "package": "core",
+      "pattern": "health-check.spec.ts|health-engine.spec.ts"
+    },
+    {
+      "at": 270,
+      "repo": "AxisPark",
+      "label": "Metadata and instrumentation",
+      "review": false,
+      "kind": "jest",
+      "package": "common",
+      "pattern": "metadata.spec.ts|instrumentation-runner.spec.ts"
+    },
+    {
+      "at": 285,
+      "repo": "AxisPark",
+      "label": "Core construction and context",
+      "review": false,
+      "kind": "jest",
+      "package": "core",
+      "pattern": "axispark-config.spec.ts|axispark-context.spec.ts|axispark-core.spec.ts|axispark-factory.spec.ts"
+    },
+    {
+      "at": 300,
+      "repo": "RepoMedic",
+      "label": "SonarQube gate for pinned RepoMedic main",
+      "review": true,
+      "kind": "gate"
+    },
+    {
+      "at": 315,
+      "repo": "AxisPark",
+      "label": "Request header contract",
+      "review": true,
+      "kind": "jest",
+      "package": "http-fastify",
+      "pattern": "fastify-http-request.spec.ts"
+    },
+    {
+      "at": 330,
+      "repo": "AxisPark",
+      "label": "Full Fastify package regression",
+      "review": true,
+      "kind": "jest",
+      "package": "http-fastify",
+      "pattern": ""
+    },
+    {
+      "at": 345,
+      "repo": "RepoMedic",
+      "label": "Full RepoMedic integration regression",
+      "review": true,
+      "kind": "node-test",
+      "suite": "all"
+    }
+  ],
+  "runnerSha256": "33891eb5d892cc9ce7e55cd8cf56b1474ffe0dd065ab36f5e0bb15875155538d",
+  "reviewSha256": "263f7ce4732e350504bd89752075179db8585928f1314209fafc2af97e337cbd"
+}

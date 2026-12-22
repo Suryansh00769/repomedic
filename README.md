@@ -4,15 +4,18 @@ RepoMedic watches SonarQube for new JavaScript and TypeScript maintenance issues
 
 **What happens if the process dies during testing?** In a live AxisPark repair, the original test supervisor finished all 98 tests. A second process recovered the result from disk. One worker ran, one test job ran, and the patch matched byte for byte across the restart.
 
-[Morning report](runs/README.md) · [Six-hour log](runs/axispark-20261219T094429Z/run.jsonl) · [Crash timeline](runs/axispark-live-recovery/README.md) · [RepoMedic main quality gate](https://sonarcloud.io/summary/overall?id=Suryansh00769_repomedic&branch=main)
+[Latest morning report](runs/verification-20261222T011722Z/morning-report.md) · [Latest six-hour log](runs/verification-20261222T011722Z/run.jsonl) · [Earlier evidence](runs/README.md) · [Crash timeline](runs/axispark-live-recovery/README.md) · [RepoMedic main quality gate](https://sonarcloud.io/summary/overall?id=Suryansh00769_repomedic&branch=main)
+
+**December 22 verification shift:** All 26 scheduled jobs passed in one six-hour unattended run across pinned AxisPark and RepoMedic checkouts. The Windows scanner check that failed in the preceding run passed all 33 tests after a local fix. The shift logged 359 heartbeats and measured 7 minutes 43 seconds of active checks and reviews, with scheduled waits between jobs.
 
 ## Verify the evidence
 
-Run `npm run verify:evidence` with Node.js 22.18+ from the repository root. It checks the saved timestamps, task IDs, patch digest, test counts and SonarQube results offline. Run `npm ci` and `npm test` to exercise the software, including real process termination with controlled test fixtures. To focus on recovery, use `node --test dist/test/recovery.integration.test.js` after building.
+Run `npm run verify:evidence` with Node.js 22.18+ from the repository root to check the earlier advisory shift, crash-recovery drills, and candidate scans offline. For December 22, compare the [26 scheduled jobs](runs/verification-20261222T011722Z/manifest.json) with their start and finish records in the [timestamped log](runs/verification-20261222T011722Z/run.jsonl). Run `npm ci` and `npm test` to exercise the software, including real process termination with controlled test fixtures. To focus on recovery, use `node --test dist/test/recovery.integration.test.js` after building.
 
 | Stage | What ran | Result |
 | --- | --- | --- |
-| [Unattended shift](runs/axispark-20261219T094429Z/status.json) | 25 reads of the public AxisPark Fastify analysis over six hours | Five new findings reviewed by Omega in one session. Later reads reused those reviews. |
+| [December 22 verification shift](runs/verification-20261222T011722Z/morning-report.md) | 26 scheduled jobs across AxisPark and RepoMedic over six hours | All 26 jobs passed. AxisPark Fastify passed 99 tests. RepoMedic passed 25 tests with one Windows symlink test skipped, and its pinned `main` revision had a passing gate. |
+| [December 19 advisory shift](runs/axispark-20261219T094429Z/status.json) | 25 reads of the public AxisPark Fastify analysis over six hours | Five new findings reviewed by Omega in one session. Later reads reused those reviews. |
 | [Separate repair](runs/axispark-live-recovery/README.md) | Omega triage → Omega review → Tirion → scope check → Jest → recovery | One response handler patch, 98 passing tests, and a [passing gate on the candidate](runs/axispark-live-recovery/sonar-validation/candidate.json). |
 | [Maintainer follow-up](runs/axispark-live-recovery/sonar-validation/followup/README.md) | Two additional fixes with Codex assistance, a regression test and a separate Cloud scan | SonarQube closed both issues, 99 tests passed and the private Fastify validation project had zero open issues. |
 
@@ -91,3 +94,13 @@ The test suite uses mocked Sonar responses, temporary Git repositories, injected
 RepoMedic uses the [MIT license](LICENSE). The AxisPark patch excerpts are covered by the [AxisPark Apache 2.0 license](runs/AXISPARK-LICENSE).
 
 For a one-off repair of a known open issue, set `SONAR_ISSUE_KEY` before running `npm start -- --apply`. RepoMedic checks that the selected issue is present in the live SonarQube response. For a separately analyzed monorepo package, set `SONAR_SOURCE_PREFIX` to its repository-relative directory. Public SonarQube projects can be read without a token when their API permits anonymous access.
+
+## Scheduled verification shift
+
+Build RepoMedic with `npm run build`, then run `node scripts/verification-shift.mjs plan.json new-run-folder`. Use the [recorded manifest](runs/verification-20261222T011722Z/manifest.json) for the 26-job schedule and add a local `root` to each target before running it. The plan specifies `durationMinutes`, clean pinned checkouts (`targets`), and jobs with minute offsets (`jobs`). The run checks the pinned revision and clean working tree before and after each job.
+
+Each target has a `name` (`AxisPark`, `AxisPark (analyzed baseline)`, or `RepoMedic`), local `root`, and full Git `revision`. Each job has `at`, `repo`, `label`, and `kind`. AxisPark Jest jobs specify `package` and an optional `pattern`. RepoMedic Node test jobs specify `suite`. Build the RepoMedic test checkout and install dependencies in both test checkouts before the shift. Setting `review` asks the configured Omega agents to review an outcome. Set the provider credential privately and use `OMEGA_PROVIDER` and `OMEGA_MODEL` to select the model.
+
+For the December 22 run, AxisPark’s tests used the revision with the [local Windows patch](runs/verification-20261222T011722Z/axispark-windows-scanner-fix.patch). The read-only SonarQube findings check used the separate upstream revision that SonarQube had analyzed. A passing findings check confirms a successful query, and the five findings it returned remain open on that baseline.
+
+The output folder contains a timestamped event log, command output, a run manifest, status, a heartbeat, and `morning-report.md`. The report counts active check and review time separately from elapsed time. Keep the output local until you review it. The `omega-private` subfolder holds internal provider checkpoints.

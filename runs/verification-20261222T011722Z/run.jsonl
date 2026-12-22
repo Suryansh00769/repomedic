@@ -1,0 +1,435 @@
+{"timestamp":"2026-12-22T01:17:25.283Z","event":"shift_started","durationMinutes":360,"jobs":26,"repositories":[{"name":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"},{"name":"AxisPark (analyzed baseline)","revision":"fe5135d73ae63f2a49f5fa578fade628915e495a"},{"name":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}]}
+{"timestamp":"2026-12-22T01:17:25.296Z","event":"job_started","id":1,"start":"2026-12-22T01:17:25.296Z","scheduled":"2026-12-22T01:17:24.769Z","label":"Filesystem and manifest scanning","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T01:17:29.036Z","event":"job_finished","id":1,"start":"2026-12-22T01:17:25.296Z","scheduled":"2026-12-22T01:17:24.769Z","label":"Filesystem and manifest scanning","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       33 passed, 33 total","end":"2026-12-22T01:17:29.036Z","activeSeconds":4}
+{"timestamp":"2026-12-22T01:18:25.299Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":1}
+{"timestamp":"2026-12-22T01:19:25.300Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":1}
+{"timestamp":"2026-12-22T01:20:25.314Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":1}
+{"timestamp":"2026-12-22T01:21:24.782Z","event":"job_started","id":2,"start":"2026-12-22T01:21:24.782Z","scheduled":"2026-12-22T01:21:24.769Z","label":"Checkpoint and workflow regression","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}
+{"timestamp":"2026-12-22T01:21:25.316Z","event":"heartbeat","phase":"running","runningJob":"Checkpoint and workflow regression","finishedJobs":1}
+{"timestamp":"2026-12-22T01:21:45.830Z","event":"job_finished","id":2,"start":"2026-12-22T01:21:24.782Z","scheduled":"2026-12-22T01:21:24.769Z","label":"Checkpoint and workflow regression","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064","result":"passed","tests":"ℹ pass 8, ℹ skipped 0","end":"2026-12-22T01:21:45.830Z","activeSeconds":21}
+{"timestamp":"2026-12-22T01:22:25.320Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":2}
+{"timestamp":"2026-12-22T01:23:25.321Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":2}
+{"timestamp":"2026-12-22T01:24:25.324Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":2}
+{"timestamp":"2026-12-22T01:25:25.338Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":2}
+{"timestamp":"2026-12-22T01:26:24.782Z","event":"job_started","id":3,"start":"2026-12-22T01:26:24.781Z","scheduled":"2026-12-22T01:26:24.769Z","label":"Live SonarQube findings on pinned Fastify revision","repo":"AxisPark (analyzed baseline)","revision":"fe5135d73ae63f2a49f5fa578fade628915e495a"}
+{"timestamp":"2026-12-22T01:26:25.351Z","event":"heartbeat","phase":"running","runningJob":"Live SonarQube findings on pinned Fastify revision","finishedJobs":2}
+{"timestamp":"2026-12-22T01:26:26.566Z","event":"omega_review_started","id":3}
+{"timestamp":"2026-12-22T01:26:39.203Z","event":"omega_review_finished","id":3,"result":"completed"}
+{"timestamp":"2026-12-22T01:26:39.204Z","event":"job_finished","id":3,"start":"2026-12-22T01:26:24.781Z","scheduled":"2026-12-22T01:26:24.769Z","label":"Live SonarQube findings on pinned Fastify revision","repo":"AxisPark (analyzed baseline)","revision":"fe5135d73ae63f2a49f5fa578fade628915e495a","result":"passed","findings":[{"path":"packages/http-fastify/src/types/fastify-http-response.ts","rule":"typescript:S4144","line":65},{"path":"packages/http-fastify/src/adapter/fastify-http-adapter.ts","rule":"typescript:S7059","line":36},{"path":"packages/http-fastify/src/types/fastify-http-request.ts","rule":"typescript:S7787","line":13},{"path":"packages/http-fastify/src/types/fastify-http-request.ts","rule":"typescript:S6551","line":110},{"path":"packages/http-fastify/src/types/fastify-http-request.ts","rule":"typescript:S3516","line":90}],"reviewStatus":"completed","end":"2026-12-22T01:26:39.204Z","activeSeconds":14}
+{"timestamp":"2026-12-22T01:27:25.355Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":3}
+{"timestamp":"2026-12-22T01:28:25.367Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":3}
+{"timestamp":"2026-12-22T01:29:25.376Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":3}
+{"timestamp":"2026-12-22T01:30:25.388Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":3}
+{"timestamp":"2026-12-22T01:31:25.402Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":3}
+{"timestamp":"2026-12-22T01:32:24.775Z","event":"job_started","id":4,"start":"2026-12-22T01:32:24.775Z","scheduled":"2026-12-22T01:32:24.769Z","label":"File and stream response handling","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T01:32:25.410Z","event":"heartbeat","phase":"running","runningJob":"File and stream response handling","finishedJobs":3}
+{"timestamp":"2026-12-22T01:32:26.735Z","event":"job_finished","id":4,"start":"2026-12-22T01:32:24.775Z","scheduled":"2026-12-22T01:32:24.769Z","label":"File and stream response handling","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       19 passed, 19 total","end":"2026-12-22T01:32:26.735Z","activeSeconds":2}
+{"timestamp":"2026-12-22T01:33:25.414Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:34:25.417Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:35:25.425Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:36:25.436Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:37:25.438Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:38:25.446Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:39:25.456Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:40:25.470Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:41:25.477Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:42:25.484Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:43:25.495Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:44:25.507Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:45:25.510Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:46:25.511Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":4}
+{"timestamp":"2026-12-22T01:47:24.772Z","event":"job_started","id":5,"start":"2026-12-22T01:47:24.772Z","scheduled":"2026-12-22T01:47:24.769Z","label":"Recovery after termination","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}
+{"timestamp":"2026-12-22T01:47:25.514Z","event":"heartbeat","phase":"running","runningJob":"Recovery after termination","finishedJobs":4}
+{"timestamp":"2026-12-22T01:48:15.504Z","event":"omega_review_started","id":5}
+{"timestamp":"2026-12-22T01:48:25.515Z","event":"heartbeat","phase":"reviewing","runningJob":"Recovery after termination","finishedJobs":4}
+{"timestamp":"2026-12-22T01:48:26.005Z","event":"omega_review_finished","id":5,"result":"completed"}
+{"timestamp":"2026-12-22T01:48:26.006Z","event":"job_finished","id":5,"start":"2026-12-22T01:47:24.772Z","scheduled":"2026-12-22T01:47:24.769Z","label":"Recovery after termination","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064","result":"passed","tests":"ℹ pass 4, ℹ skipped 0","reviewStatus":"completed","end":"2026-12-22T01:48:26.006Z","activeSeconds":61}
+{"timestamp":"2026-12-22T01:49:25.522Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T01:50:25.529Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T01:51:25.541Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T01:52:25.550Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T01:53:25.550Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T01:54:25.560Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T01:55:25.564Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T01:56:25.572Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T01:57:25.578Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T01:58:25.578Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T01:59:25.588Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T02:00:25.593Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T02:01:25.604Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":5}
+{"timestamp":"2026-12-22T02:02:24.777Z","event":"job_started","id":6,"start":"2026-12-22T02:02:24.777Z","scheduled":"2026-12-22T02:02:24.769Z","label":"Session behavior","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T02:02:25.612Z","event":"heartbeat","phase":"running","runningJob":"Session behavior","finishedJobs":5}
+{"timestamp":"2026-12-22T02:02:26.603Z","event":"job_finished","id":6,"start":"2026-12-22T02:02:24.777Z","scheduled":"2026-12-22T02:02:24.769Z","label":"Session behavior","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       21 passed, 21 total","end":"2026-12-22T02:02:26.603Z","activeSeconds":2}
+{"timestamp":"2026-12-22T02:03:25.623Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:04:25.626Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:05:25.628Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:06:25.636Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:07:25.658Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:08:25.672Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:09:25.676Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:10:25.691Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:11:24.382Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:12:24.388Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:13:24.398Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:14:24.398Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:15:24.404Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:16:24.407Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":6}
+{"timestamp":"2026-12-22T02:17:23.469Z","event":"job_started","id":7,"start":"2026-12-22T02:17:23.469Z","scheduled":"2026-12-22T02:17:24.769Z","label":"SonarQube response handling and revision checks","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}
+{"timestamp":"2026-12-22T02:17:24.116Z","event":"job_finished","id":7,"start":"2026-12-22T02:17:23.469Z","scheduled":"2026-12-22T02:17:24.769Z","label":"SonarQube response handling and revision checks","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064","result":"passed","tests":"ℹ pass 4, ℹ skipped 0","end":"2026-12-22T02:17:24.116Z","activeSeconds":1}
+{"timestamp":"2026-12-22T02:17:24.420Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:18:24.434Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:19:24.438Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:20:24.446Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:21:24.459Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:22:24.471Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:23:24.484Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:24:24.500Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:25:24.512Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:26:24.526Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:27:24.528Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:28:24.529Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:29:24.532Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:30:24.540Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:31:24.548Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:32:24.561Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":7}
+{"timestamp":"2026-12-22T02:32:24.784Z","event":"job_started","id":8,"start":"2026-12-22T02:32:24.784Z","scheduled":"2026-12-22T02:32:24.769Z","label":"HTTP adapter startup","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T02:32:31.583Z","event":"omega_review_started","id":8}
+{"timestamp":"2026-12-22T02:32:38.532Z","event":"omega_review_finished","id":8,"result":"completed"}
+{"timestamp":"2026-12-22T02:32:38.534Z","event":"job_finished","id":8,"start":"2026-12-22T02:32:24.784Z","scheduled":"2026-12-22T02:32:24.769Z","label":"HTTP adapter startup","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       2 passed, 2 total","reviewStatus":"completed","end":"2026-12-22T02:32:38.533Z","activeSeconds":14}
+{"timestamp":"2026-12-22T02:33:24.565Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:34:24.579Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:35:24.586Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:36:24.596Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:37:24.597Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:38:24.604Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:39:24.616Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:40:24.631Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:41:24.636Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:42:24.646Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:43:24.654Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:44:24.664Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:45:24.676Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:46:24.691Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:47:24.691Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":8}
+{"timestamp":"2026-12-22T02:47:24.772Z","event":"job_started","id":9,"start":"2026-12-22T02:47:24.772Z","scheduled":"2026-12-22T02:47:24.769Z","label":"Repository change scope and Git checks","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}
+{"timestamp":"2026-12-22T02:47:33.936Z","event":"job_finished","id":9,"start":"2026-12-22T02:47:24.772Z","scheduled":"2026-12-22T02:47:24.769Z","label":"Repository change scope and Git checks","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064","result":"passed","tests":"ℹ pass 5, ℹ skipped 1","end":"2026-12-22T02:47:33.936Z","activeSeconds":9}
+{"timestamp":"2026-12-22T02:48:24.701Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T02:49:24.705Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T02:50:24.719Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T02:51:24.722Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T02:52:24.733Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T02:53:24.740Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T02:54:24.745Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T02:55:24.745Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T02:56:24.757Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T02:57:24.760Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T02:58:24.768Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T02:59:24.771Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T03:00:24.779Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T03:01:24.780Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":9}
+{"timestamp":"2026-12-22T03:02:24.770Z","event":"job_started","id":10,"start":"2026-12-22T03:02:24.769Z","scheduled":"2026-12-22T03:02:24.769Z","label":"HTTP request routing","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T03:02:24.787Z","event":"heartbeat","phase":"running","runningJob":"HTTP request routing","finishedJobs":9}
+{"timestamp":"2026-12-22T03:02:29.994Z","event":"job_finished","id":10,"start":"2026-12-22T03:02:24.769Z","scheduled":"2026-12-22T03:02:24.769Z","label":"HTTP request routing","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       27 passed, 27 total","end":"2026-12-22T03:02:29.994Z","activeSeconds":5}
+{"timestamp":"2026-12-22T03:03:24.803Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:04:24.813Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:05:24.821Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:06:24.832Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:07:24.840Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:08:24.841Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:09:24.845Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:10:24.854Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:11:24.856Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:12:24.860Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:13:24.873Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:14:24.882Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:15:24.884Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:16:24.893Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":10}
+{"timestamp":"2026-12-22T03:17:24.781Z","event":"job_started","id":11,"start":"2026-12-22T03:17:24.781Z","scheduled":"2026-12-22T03:17:24.769Z","label":"Shift scheduling and gate reporting","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}
+{"timestamp":"2026-12-22T03:17:24.907Z","event":"heartbeat","phase":"running","runningJob":"Shift scheduling and gate reporting","finishedJobs":10}
+{"timestamp":"2026-12-22T03:17:31.777Z","event":"omega_review_started","id":11}
+{"timestamp":"2026-12-22T03:18:24.910Z","event":"heartbeat","phase":"reviewing","runningJob":"Shift scheduling and gate reporting","finishedJobs":10}
+{"timestamp":"2026-12-22T03:18:27.481Z","event":"omega_review_finished","id":11,"result":"completed"}
+{"timestamp":"2026-12-22T03:18:27.483Z","event":"job_finished","id":11,"start":"2026-12-22T03:17:24.781Z","scheduled":"2026-12-22T03:17:24.769Z","label":"Shift scheduling and gate reporting","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064","result":"passed","tests":"ℹ pass 2, ℹ skipped 0","reviewStatus":"completed","end":"2026-12-22T03:18:27.482Z","activeSeconds":63}
+{"timestamp":"2026-12-22T03:19:24.925Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:20:24.927Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:21:24.932Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:22:24.942Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:23:24.944Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:24:24.956Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:25:24.962Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:26:24.975Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:27:24.976Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:28:24.976Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:29:24.991Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:30:25.002Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:31:25.003Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":11}
+{"timestamp":"2026-12-22T03:32:24.774Z","event":"job_started","id":12,"start":"2026-12-22T03:32:24.774Z","scheduled":"2026-12-22T03:32:24.769Z","label":"HTTP plugin options","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T03:32:25.008Z","event":"heartbeat","phase":"running","runningJob":"HTTP plugin options","finishedJobs":11}
+{"timestamp":"2026-12-22T03:32:30.558Z","event":"job_finished","id":12,"start":"2026-12-22T03:32:24.774Z","scheduled":"2026-12-22T03:32:24.769Z","label":"HTTP plugin options","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       4 passed, 4 total","end":"2026-12-22T03:32:30.558Z","activeSeconds":6}
+{"timestamp":"2026-12-22T03:33:25.022Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:34:25.032Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:35:25.037Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:36:25.044Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:37:25.047Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:38:25.056Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:39:25.058Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:40:25.072Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:41:25.074Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:42:25.085Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:43:25.096Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:44:25.099Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:45:25.102Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:46:25.108Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":12}
+{"timestamp":"2026-12-22T03:47:24.773Z","event":"job_started","id":13,"start":"2026-12-22T03:47:24.772Z","scheduled":"2026-12-22T03:47:24.769Z","label":"Run ownership and locking","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}
+{"timestamp":"2026-12-22T03:47:25.113Z","event":"heartbeat","phase":"running","runningJob":"Run ownership and locking","finishedJobs":12}
+{"timestamp":"2026-12-22T03:47:25.448Z","event":"job_finished","id":13,"start":"2026-12-22T03:47:24.772Z","scheduled":"2026-12-22T03:47:24.769Z","label":"Run ownership and locking","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064","result":"passed","tests":"ℹ pass 1, ℹ skipped 0","end":"2026-12-22T03:47:25.447Z","activeSeconds":1}
+{"timestamp":"2026-12-22T03:48:25.119Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T03:49:25.122Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T03:50:25.135Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T03:51:25.137Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T03:52:25.147Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T03:53:25.150Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T03:54:25.161Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T03:55:25.178Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T03:56:25.178Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T03:57:25.186Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T03:58:25.189Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T03:59:25.204Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T04:00:25.218Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T04:01:25.233Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":13}
+{"timestamp":"2026-12-22T04:02:24.783Z","event":"job_started","id":14,"start":"2026-12-22T04:02:24.783Z","scheduled":"2026-12-22T04:02:24.769Z","label":"Environment configuration","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T04:02:25.236Z","event":"heartbeat","phase":"running","runningJob":"Environment configuration","finishedJobs":13}
+{"timestamp":"2026-12-22T04:02:27.584Z","event":"omega_review_started","id":14}
+{"timestamp":"2026-12-22T04:02:56.797Z","event":"omega_review_finished","id":14,"result":"completed"}
+{"timestamp":"2026-12-22T04:02:56.798Z","event":"job_finished","id":14,"start":"2026-12-22T04:02:24.783Z","scheduled":"2026-12-22T04:02:24.769Z","label":"Environment configuration","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       51 passed, 51 total","reviewStatus":"completed","end":"2026-12-22T04:02:56.798Z","activeSeconds":32}
+{"timestamp":"2026-12-22T04:03:25.249Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:04:25.260Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:05:25.262Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:06:25.271Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:07:25.280Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:08:25.284Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:09:25.286Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:10:25.301Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:11:25.304Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:12:25.314Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:13:25.322Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:14:25.324Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:15:25.331Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:16:25.338Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":14}
+{"timestamp":"2026-12-22T04:17:24.773Z","event":"job_started","id":15,"start":"2026-12-22T04:17:24.773Z","scheduled":"2026-12-22T04:17:24.769Z","label":"Omega checkpoint and advisory memory","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}
+{"timestamp":"2026-12-22T04:17:25.355Z","event":"heartbeat","phase":"running","runningJob":"Omega checkpoint and advisory memory","finishedJobs":14}
+{"timestamp":"2026-12-22T04:17:30.645Z","event":"job_finished","id":15,"start":"2026-12-22T04:17:24.773Z","scheduled":"2026-12-22T04:17:24.769Z","label":"Omega checkpoint and advisory memory","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064","result":"passed","tests":"ℹ pass 1, ℹ skipped 0","end":"2026-12-22T04:17:30.645Z","activeSeconds":6}
+{"timestamp":"2026-12-22T04:18:25.355Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:19:25.364Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:20:25.372Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:21:25.385Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:22:25.395Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:23:25.408Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:24:25.417Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:25:25.427Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:26:25.440Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:27:25.443Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:28:25.442Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:29:25.449Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:30:25.452Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:31:25.464Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":15}
+{"timestamp":"2026-12-22T04:32:24.779Z","event":"job_started","id":16,"start":"2026-12-22T04:32:24.779Z","scheduled":"2026-12-22T04:32:24.769Z","label":"Plugin lifecycle and configuration","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T04:32:25.468Z","event":"heartbeat","phase":"running","runningJob":"Plugin lifecycle and configuration","finishedJobs":15}
+{"timestamp":"2026-12-22T04:32:27.664Z","event":"job_finished","id":16,"start":"2026-12-22T04:32:24.779Z","scheduled":"2026-12-22T04:32:24.769Z","label":"Plugin lifecycle and configuration","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       31 passed, 31 total","end":"2026-12-22T04:32:27.664Z","activeSeconds":3}
+{"timestamp":"2026-12-22T04:33:25.482Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:34:25.489Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:35:25.504Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:36:25.515Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:37:25.526Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:38:25.541Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:39:25.552Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:40:25.553Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:41:25.560Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:42:25.560Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:43:25.576Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:44:25.578Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:45:25.582Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:46:25.588Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":16}
+{"timestamp":"2026-12-22T04:47:24.776Z","event":"job_started","id":17,"start":"2026-12-22T04:47:24.776Z","scheduled":"2026-12-22T04:47:24.769Z","label":"TypeScript build verification","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}
+{"timestamp":"2026-12-22T04:47:25.588Z","event":"heartbeat","phase":"running","runningJob":"TypeScript build verification","finishedJobs":16}
+{"timestamp":"2026-12-22T04:47:30.678Z","event":"omega_review_started","id":17}
+{"timestamp":"2026-12-22T04:47:40.342Z","event":"omega_review_finished","id":17,"result":"completed"}
+{"timestamp":"2026-12-22T04:47:40.343Z","event":"job_finished","id":17,"start":"2026-12-22T04:47:24.776Z","scheduled":"2026-12-22T04:47:24.769Z","label":"TypeScript build verification","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064","result":"passed","reviewStatus":"completed","end":"2026-12-22T04:47:40.343Z","activeSeconds":16}
+{"timestamp":"2026-12-22T04:48:25.603Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T04:49:25.611Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T04:50:25.624Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T04:51:25.631Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T04:52:25.635Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T04:53:25.643Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T04:54:25.656Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T04:55:25.670Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T04:56:25.677Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T04:57:25.683Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T04:58:25.685Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T04:59:25.691Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T05:00:25.706Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T05:01:25.708Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":17}
+{"timestamp":"2026-12-22T05:02:24.780Z","event":"job_started","id":18,"start":"2026-12-22T05:02:24.780Z","scheduled":"2026-12-22T05:02:24.769Z","label":"Manifest and scanner rules","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T05:02:25.716Z","event":"heartbeat","phase":"running","runningJob":"Manifest and scanner rules","finishedJobs":17}
+{"timestamp":"2026-12-22T05:02:32.025Z","event":"job_finished","id":18,"start":"2026-12-22T05:02:24.780Z","scheduled":"2026-12-22T05:02:24.769Z","label":"Manifest and scanner rules","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       14 passed, 14 total","end":"2026-12-22T05:02:32.025Z","activeSeconds":7}
+{"timestamp":"2026-12-22T05:03:25.723Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:04:25.733Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:05:25.748Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:06:25.748Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:07:25.763Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:08:25.770Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:09:25.773Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:10:25.780Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:11:25.781Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:12:25.791Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:13:25.792Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:14:25.796Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:15:25.806Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:16:25.813Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":18}
+{"timestamp":"2026-12-22T05:17:24.770Z","event":"job_started","id":19,"start":"2026-12-22T05:17:24.770Z","scheduled":"2026-12-22T05:17:24.769Z","label":"Published shift and recovery evidence verification","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}
+{"timestamp":"2026-12-22T05:17:25.268Z","event":"job_finished","id":19,"start":"2026-12-22T05:17:24.770Z","scheduled":"2026-12-22T05:17:24.769Z","label":"Published shift and recovery evidence verification","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064","result":"passed","end":"2026-12-22T05:17:25.268Z","activeSeconds":0}
+{"timestamp":"2026-12-22T05:17:25.822Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:18:25.834Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:19:25.845Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:20:25.852Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:21:25.862Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:22:25.869Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:23:25.870Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:24:25.879Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:25:25.880Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:26:25.883Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:27:25.896Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:28:25.899Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:29:25.910Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:30:25.914Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:31:25.925Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":19}
+{"timestamp":"2026-12-22T05:32:24.777Z","event":"job_started","id":20,"start":"2026-12-22T05:32:24.776Z","scheduled":"2026-12-22T05:32:24.769Z","label":"Health checks and health engine","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T05:32:25.936Z","event":"heartbeat","phase":"running","runningJob":"Health checks and health engine","finishedJobs":19}
+{"timestamp":"2026-12-22T05:32:32.258Z","event":"omega_review_started","id":20}
+{"timestamp":"2026-12-22T05:33:14.828Z","event":"omega_review_finished","id":20,"result":"completed"}
+{"timestamp":"2026-12-22T05:33:14.829Z","event":"job_finished","id":20,"start":"2026-12-22T05:32:24.776Z","scheduled":"2026-12-22T05:32:24.769Z","label":"Health checks and health engine","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       33 passed, 33 total","reviewStatus":"completed","end":"2026-12-22T05:33:14.829Z","activeSeconds":50}
+{"timestamp":"2026-12-22T05:33:25.937Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:34:25.948Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:35:25.961Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:36:25.976Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:37:25.980Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:38:25.981Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:39:25.994Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:40:26.000Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:41:26.003Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:42:26.013Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:43:26.029Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:44:26.033Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:45:26.040Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:46:26.044Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":20}
+{"timestamp":"2026-12-22T05:47:24.779Z","event":"job_started","id":21,"start":"2026-12-22T05:47:24.779Z","scheduled":"2026-12-22T05:47:24.769Z","label":"Metadata and instrumentation","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T05:47:26.049Z","event":"heartbeat","phase":"running","runningJob":"Metadata and instrumentation","finishedJobs":20}
+{"timestamp":"2026-12-22T05:47:26.856Z","event":"job_finished","id":21,"start":"2026-12-22T05:47:24.779Z","scheduled":"2026-12-22T05:47:24.769Z","label":"Metadata and instrumentation","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       33 passed, 33 total","end":"2026-12-22T05:47:26.856Z","activeSeconds":2}
+{"timestamp":"2026-12-22T05:48:26.062Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T05:49:26.062Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T05:50:26.070Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T05:51:26.075Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T05:52:26.087Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T05:53:26.088Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T05:54:26.092Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T05:55:26.108Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T05:56:26.118Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T05:57:26.130Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T05:58:26.133Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T05:59:26.148Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T06:00:26.164Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T06:01:26.174Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":21}
+{"timestamp":"2026-12-22T06:02:24.775Z","event":"job_started","id":22,"start":"2026-12-22T06:02:24.774Z","scheduled":"2026-12-22T06:02:24.769Z","label":"Core construction and context","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T06:02:26.184Z","event":"heartbeat","phase":"running","runningJob":"Core construction and context","finishedJobs":21}
+{"timestamp":"2026-12-22T06:02:28.579Z","event":"job_finished","id":22,"start":"2026-12-22T06:02:24.774Z","scheduled":"2026-12-22T06:02:24.769Z","label":"Core construction and context","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       33 passed, 33 total","end":"2026-12-22T06:02:28.579Z","activeSeconds":4}
+{"timestamp":"2026-12-22T06:03:26.193Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:04:26.198Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:05:26.206Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:06:26.212Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:07:26.217Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:08:26.230Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:09:26.232Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:10:26.246Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:11:26.247Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:12:26.253Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:13:26.269Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:14:26.274Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:15:26.282Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:16:26.295Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":22}
+{"timestamp":"2026-12-22T06:17:24.770Z","event":"job_started","id":23,"start":"2026-12-22T06:17:24.769Z","scheduled":"2026-12-22T06:17:24.769Z","label":"SonarQube gate for pinned RepoMedic main","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}
+{"timestamp":"2026-12-22T06:17:25.589Z","event":"omega_review_started","id":23}
+{"timestamp":"2026-12-22T06:17:26.305Z","event":"heartbeat","phase":"reviewing","runningJob":"SonarQube gate for pinned RepoMedic main","finishedJobs":22}
+{"timestamp":"2026-12-22T06:17:33.127Z","event":"omega_review_finished","id":23,"result":"completed"}
+{"timestamp":"2026-12-22T06:17:33.128Z","event":"job_finished","id":23,"start":"2026-12-22T06:17:24.769Z","scheduled":"2026-12-22T06:17:24.769Z","label":"SonarQube gate for pinned RepoMedic main","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064","result":"passed","gate":"OK","reviewStatus":"completed","end":"2026-12-22T06:17:33.128Z","activeSeconds":8}
+{"timestamp":"2026-12-22T06:18:26.318Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:19:26.330Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:20:26.343Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:21:26.345Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:22:26.355Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:23:26.366Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:24:26.376Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:25:26.384Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:26:26.395Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:27:26.399Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:28:26.405Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:29:26.409Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:30:26.415Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:31:26.424Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":23}
+{"timestamp":"2026-12-22T06:32:24.781Z","event":"job_started","id":24,"start":"2026-12-22T06:32:24.781Z","scheduled":"2026-12-22T06:32:24.769Z","label":"Request header contract","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T06:32:26.426Z","event":"heartbeat","phase":"running","runningJob":"Request header contract","finishedJobs":23}
+{"timestamp":"2026-12-22T06:32:30.709Z","event":"omega_review_started","id":24}
+{"timestamp":"2026-12-22T06:32:39.029Z","event":"omega_review_finished","id":24,"result":"completed"}
+{"timestamp":"2026-12-22T06:32:39.030Z","event":"job_finished","id":24,"start":"2026-12-22T06:32:24.781Z","scheduled":"2026-12-22T06:32:24.769Z","label":"Request header contract","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       26 passed, 26 total","reviewStatus":"completed","end":"2026-12-22T06:32:39.030Z","activeSeconds":14}
+{"timestamp":"2026-12-22T06:33:26.436Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:34:26.448Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:35:26.460Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:36:26.461Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:37:26.473Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:38:26.473Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:39:26.482Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:40:26.495Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:41:26.504Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:42:26.519Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:43:26.531Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:44:26.541Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:45:26.550Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:46:26.561Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":24}
+{"timestamp":"2026-12-22T06:47:24.771Z","event":"job_started","id":25,"start":"2026-12-22T06:47:24.771Z","scheduled":"2026-12-22T06:47:24.769Z","label":"Full Fastify package regression","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217"}
+{"timestamp":"2026-12-22T06:47:26.561Z","event":"heartbeat","phase":"running","runningJob":"Full Fastify package regression","finishedJobs":24}
+{"timestamp":"2026-12-22T06:47:36.763Z","event":"omega_review_started","id":25}
+{"timestamp":"2026-12-22T06:47:45.238Z","event":"omega_review_finished","id":25,"result":"completed"}
+{"timestamp":"2026-12-22T06:47:45.239Z","event":"job_finished","id":25,"start":"2026-12-22T06:47:24.771Z","scheduled":"2026-12-22T06:47:24.769Z","label":"Full Fastify package regression","repo":"AxisPark","revision":"fb91c48559470fc6156b9a665ee3b8e27862f217","result":"passed","tests":"Tests:       99 passed, 99 total","reviewStatus":"completed","end":"2026-12-22T06:47:45.239Z","activeSeconds":20}
+{"timestamp":"2026-12-22T06:48:26.565Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T06:49:26.572Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T06:50:26.575Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T06:51:26.590Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T06:52:26.590Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T06:53:26.602Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T06:54:26.617Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T06:55:26.632Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T06:56:26.639Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T06:57:26.645Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T06:58:26.646Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T06:59:26.658Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T07:00:26.665Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T07:01:26.671Z","event":"heartbeat","phase":"waiting","runningJob":null,"finishedJobs":25}
+{"timestamp":"2026-12-22T07:02:24.773Z","event":"job_started","id":26,"start":"2026-12-22T07:02:24.772Z","scheduled":"2026-12-22T07:02:24.769Z","label":"Full RepoMedic integration regression","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064"}
+{"timestamp":"2026-12-22T07:02:26.684Z","event":"heartbeat","phase":"running","runningJob":"Full RepoMedic integration regression","finishedJobs":25}
+{"timestamp":"2026-12-22T07:03:26.684Z","event":"heartbeat","phase":"running","runningJob":"Full RepoMedic integration regression","finishedJobs":25}
+{"timestamp":"2026-12-22T07:03:55.353Z","event":"omega_review_started","id":26}
+{"timestamp":"2026-12-22T07:04:02.960Z","event":"omega_review_finished","id":26,"result":"completed"}
+{"timestamp":"2026-12-22T07:04:02.961Z","event":"job_finished","id":26,"start":"2026-12-22T07:02:24.772Z","scheduled":"2026-12-22T07:02:24.769Z","label":"Full RepoMedic integration regression","repo":"RepoMedic","revision":"ae01602a6ed3d8198ca435a4488cabd321b0a064","result":"passed","tests":"ℹ pass 25, ℹ skipped 1","reviewStatus":"completed","end":"2026-12-22T07:04:02.961Z","activeSeconds":98}
+{"timestamp":"2026-12-22T07:04:26.700Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:05:26.713Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:06:26.713Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:07:26.720Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:08:26.734Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:09:26.739Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:10:26.754Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:11:26.765Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:12:26.776Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:13:26.791Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:14:26.806Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:15:26.814Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:16:26.819Z","event":"heartbeat","phase":"waiting for scheduled finish","runningJob":null,"finishedJobs":26}
+{"timestamp":"2026-12-22T07:17:24.772Z","event":"shift_finished","phase":"completed","elapsedSeconds":21600.003,"jobs":26}
