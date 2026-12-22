@@ -34,3 +34,5 @@ The preceding run recorded 25 passing jobs and one failure. AxisPark’s scanner
 [Timestamped run log](run.jsonl) · [Job schedule and runner checksums](manifest.json) · [Separate live repair and crash recovery](../axispark-second-drill/recovery.jsonl)
 
 This submission digest uses the recorded commands, results, and timestamps. Its log keeps every event and the original metrics. It excludes the local process ID, private command-log filenames, and free-form Omega response text. Some responses speculated about proposed repairs or coverage. The review completion events remain in the log.
+
+The manifest hashes match the [runner and review helper used for this shift](https://github.com/Suryansh00769/repomedic/tree/223b39f42a9469587f158f88885c8191d24e4faa/scripts). The current helper receives the review brief on standard input.

@@ -189,11 +189,14 @@ try {
         await mkdir(reviewRoot, { recursive: true });
         const brief = { repository: job.repo, check: job.label, result: record.result, testSummary: record.tests, findings: record.findings,
           instructions: 'Review this verification outcome for a morning handover. This is an already-executed scheduled check. State the observed outcome and its coverage limit. Keep one short paragraph. Do not invent tests, code edits or findings.' };
-        const briefFile = join(reviewRoot, base.id + '-brief.json');
-        await writeFile(briefFile, JSON.stringify(brief));
-        const provider = await exec(process.execPath, [fileURLToPath(new URL('./verification-review.mjs', import.meta.url)), briefFile, String(base.id)],
-          { timeout: 180_000, maxBuffer: 1_000_000, windowsHide: true });
-        const review = JSON.parse(provider.stdout);
+        const options = { cwd: reviewRoot, timeout: 180_000, maxBuffer: 1_000_000, windowsHide: true };
+        const provider = await new Promise((resolve, reject) => {
+          const helper = execFile(process.execPath, [fileURLToPath(new URL('./verification-review.mjs', import.meta.url)), String(base.id)],
+            options, (error, stdout) => error ? reject(error) : resolve(stdout));
+          helper.stdin.on('error', reject);
+          helper.stdin.end(JSON.stringify(brief), 'utf8');
+        });
+        const review = JSON.parse(provider);
         record.review = review.replace(/[<>]/g, '').slice(0, 900);
         record.reviewStatus = 'completed';
       } catch {

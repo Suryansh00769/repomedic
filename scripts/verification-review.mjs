@@ -1,11 +1,17 @@
-import { readFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
 import { reviewWithOmega } from '../dist/src/omega.js';
 
-const file = process.argv[2];
-const job = process.argv[3];
-const brief = await readFile(file, 'utf8');
-const review = await reviewWithOmega(dirname(file), 'shift-job-' + job,
+const job = process.argv[2];
+if (!/^[1-9]\d{0,5}$/.test(job ?? '')) throw new Error('Invalid review job ID');
+
+let brief = '';
+process.stdin.setEncoding('utf8');
+for await (const chunk of process.stdin) {
+  brief += chunk;
+  if (brief.length > 128_000) throw new Error('Review brief exceeds the input limit');
+}
+if (!brief.trim()) throw new Error('Review brief is empty');
+
+const review = await reviewWithOmega(process.cwd(), 'shift-job-' + job,
   process.env.OMEGA_PROVIDER ?? 'groq', process.env.OMEGA_MODEL ?? 'openai/gpt-oss-120b', brief);
 let text = review;
 try {
