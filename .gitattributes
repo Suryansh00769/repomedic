@@ -1,1 +1,5 @@
 runs/**/*.patch -text
+# Preserve the exact runner bytes recorded in the verification manifest.
+scripts/verification-review.mjs -text whitespace=cr-at-eol,-blank-at-eof
+scripts/verification-shift.mjs -text whitespace=cr-at-eol,-blank-at-eof
+runs/verification-20261222T011722Z/axispark-windows-scanner-fix.patch whitespace=-blank-at-eol

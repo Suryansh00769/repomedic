@@ -1,0 +1,52 @@
+diff --git a/packages/core/src/scanner/manifest-scanner.spec.ts b/packages/core/src/scanner/manifest-scanner.spec.ts
+index 6d05b24..5b1e0e1 100644
+--- a/packages/core/src/scanner/manifest-scanner.spec.ts
++++ b/packages/core/src/scanner/manifest-scanner.spec.ts
+@@ -87,16 +87,21 @@ describe('ManifestScanner', () => {
+         expect(selected).toHaveLength(count);
+     });
+ 
+-    it('should select the same files as FileSystemScanner with an absolute exclusion', async () => {
+-        const options = { exclude: [`${root}/services/**`] };
++    it.each(['native', 'forward slash'])('should honor absolute exclusions with %s separators', async (separators) => {
++        const native = path.join(root, 'services', '**');
++        const pattern = separators === 'native' ? native : native.split(path.sep).join('/');
++        const options = { exclude: [pattern] };
+         const fromManifest = jest.fn().mockResolvedValue({});
+         const fromFileSystem = jest.fn().mockResolvedValue({});
+ 
+         await new ManifestScanner(root, fromManifest, options).scan();
+         await new FileSystemScanner(root, fromFileSystem, options).scan();
+ 
+-        expect(fromManifest.mock.calls.flat()).toEqual(fromFileSystem.mock.calls.flat().sort());
+-        expect(fromManifest).toHaveBeenCalledTimes(5);
++        const expected = ['app-express.js', 'app.js', 'scripts/deep/migrate.js', 'scripts/seed.js', 'tools/scripts/tool.js']
++            .map((file) => path.join(root, file))
++            .sort();
++        expect(fromManifest.mock.calls.flat().sort()).toEqual(expected);
++        expect(fromFileSystem.mock.calls.flat().map((file) => path.normalize(file)).sort()).toEqual(expected);
+     });
+ 
+     it('should not load the files created after the manifest', async () => {
+diff --git a/packages/core/src/scanner/scanner-patterns.ts b/packages/core/src/scanner/scanner-patterns.ts
+index 8256cb6..11ec16a 100644
+--- a/packages/core/src/scanner/scanner-patterns.ts
++++ b/packages/core/src/scanner/scanner-patterns.ts
+@@ -1,3 +1,4 @@
++import path from 'node:path';
+ import { ScannerOptions } from './scanner-options';
+ 
+ /**
+@@ -38,6 +39,11 @@ export class ScannerPatterns {
+      */
+     public constructor(options: ScannerOptions = {}) {
+         this.include = [...(options.include ?? DEFAULT_SCANNER_INCLUDE)];
+-        this.exclude = [...DEFAULT_SCANNER_EXCLUDE, ...(options.exclude ?? [])];
++        const exclusions = (options.exclude ?? []).map((pattern) => {
++            // Both glob engines use forward slashes. A native Windows prefix marks a filesystem path.
++            if (path.sep === '\\' && /^(?:[a-z]:)?\\/i.test(pattern)) return pattern.replaceAll('\\', '/');
++            return pattern;
++        });
++        this.exclude = [...DEFAULT_SCANNER_EXCLUDE, ...exclusions];
+     }
+ }
